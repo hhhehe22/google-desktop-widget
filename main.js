@@ -2,15 +2,19 @@ const { app, BrowserWindow, screen, session, Tray, Menu, nativeImage, ipcMain } 
 const path = require('path');
 const fs = require('fs');
 
-// GitHub Pages 주소 (저장소 이름이 다르면 아래 주소를 수정하세요)
 const REMOTE_URL = 'https://hhhehe22.github.io/google-desktop-widget/';
 const CHROME_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+// 구글 로그인 차단 우회용 Firefox User-Agent
+const FIREFOX_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0';
+
+app.userAgentFallback = CHROME_UA;
 
 let win = null;
+let loginWin = null;
 let tray = null;
 
-// 중복 실행 방지
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
@@ -22,17 +26,16 @@ if (!app.requestSingleInstanceLock()) {
   });
 }
 
-// 별도 이미지 파일 없이 트레이용 4색 아이콘 생성 (16x16 BGRA)
 function createTrayIcon() {
   const size = 16;
   const buf = Buffer.alloc(size * size * 4);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const idx = (y * size + x) * 4;
-      let r = 66, g = 133, b = 244; // 파랑
-      if (x >= 8 && y < 8) { r = 234; g = 67; b = 53; }       // 빨강
-      else if (x < 8 && y >= 8) { r = 251; g = 188; b = 4; }  // 노랑
-      else if (x >= 8 && y >= 8) { r = 52; g = 168; b = 83; } // 초록
+      let r = 66, g = 133, b = 244;
+      if (x >= 8 && y < 8) { r = 234; g = 67; b = 53; }
+      else if (x < 8 && y >= 8) { r = 251; g = 188; b = 4; }
+      else if (x >= 8 && y >= 8) { r = 52; g = 168; b = 83; }
       buf[idx] = b;
       buf[idx + 1] = g;
       buf[idx + 2] = r;
@@ -42,7 +45,6 @@ function createTrayIcon() {
   return nativeImage.createFromBitmap(buf, { width: size, height: size });
 }
 
-// 창 위치/크기 저장 경로
 const boundsFile = () => path.join(app.getPath('userData'), 'widget-bounds.json');
 
 function getDefaultBounds() {
@@ -73,7 +75,6 @@ function saveBounds() {
   } catch (_) {}
 }
 
-// 포터블 exe 경로를 정확히 잡아 자동 실행 설정
 function getExePath() {
   return process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
 }
@@ -90,15 +91,66 @@ function setAutoStart(enabled) {
 }
 
 function loadWidgetUI() {
-  // 원격 GitHub Pages를 불러오고, 인터넷이 끊겼을 때는 내장 HTML로 대체
   win.loadURL(`${REMOTE_URL}?t=${Date.now()}`).catch(() => {
     win.loadFile(path.join(__dirname, 'docs', 'index.html'));
+  });
+}
+
+// 전용 구글 로그인 팝업 창
+function openLoginWindow() {
+  if (loginWin) {
+    loginWin.focus();
+    return;
+  }
+
+  loginWin = new BrowserWindow({
+    width: 480,
+    height: 680,
+    title: 'Google 로그인',
+    autoHideMenuBar: true,
+    webPreferences: {
+      partition: 'persist:google',
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  });
+
+  loginWin.loadURL('https://accounts.google.com/ServiceLogin?continue=https://myaccount.google.com/', {
+    userAgent: FIREFOX_UA
+  });
+
+  const handleNav = (_, url) => {
+    if (url.startsWith('https://myaccount.google.com')) {
+      if (win) win.webContents.send('widget:login-done');
+      if (loginWin) loginWin.close();
+    }
+  };
+
+  loginWin.webContents.on('did-navigate', handleNav);
+  loginWin.webContents.on('did-navigate-in-page', handleNav);
+  loginWin.on('closed', () => {
+    loginWin = null;
   });
 }
 
 function createWidget() {
   const googleSession = session.fromPartition('persist:google');
   googleSession.setUserAgent(CHROME_UA);
+
+  // 구글 로그인 도메인에서만 Electron 식별 헤더 제거 및 Firefox UA 적용
+  googleSession.webRequest.onBeforeSendHeaders(
+    { urls: ['*://accounts.google.com/*'] },
+    (details, callback) => {
+      for (const key of Object.keys(details.requestHeaders)) {
+        const lower = key.toLowerCase();
+        if (lower.startsWith('sec-ch-ua') || lower === 'user-agent') {
+          delete details.requestHeaders[key];
+        }
+      }
+      details.requestHeaders['User-Agent'] = FIREFOX_UA;
+      callback({ requestHeaders: details.requestHeaders });
+    }
+  );
 
   const bounds = loadBounds();
 
@@ -139,6 +191,10 @@ function createTray() {
         click: () => (win.isVisible() ? win.hide() : win.show())
       },
       {
+        label: '구글 계정 로그인',
+        click: () => openLoginWindow()
+      },
+      {
         label: '항상 위에 고정',
         type: 'checkbox',
         checked: win.isAlwaysOnTop(),
@@ -162,6 +218,14 @@ function createTray() {
           saveBounds();
         }
       },
+      {
+        label: '로그아웃 (계정 전환)',
+        click: async () => {
+          const googleSession = session.fromPartition('persist:google');
+          await googleSession.clearStorageData();
+          loadWidgetUI();
+        }
+      },
       { type: 'separator' },
       {
         label: '종료',
@@ -176,10 +240,10 @@ function createTray() {
   updateMenu();
 }
 
-// HTML 화면 버튼과 연결되는 IPC 통신
 ipcMain.on('widget:hide', () => win && win.hide());
 ipcMain.on('widget:quit', () => app.quit());
 ipcMain.on('widget:reload-ui', () => win && loadWidgetUI());
+ipcMain.on('widget:open-login', () => openLoginWindow());
 ipcMain.handle('widget:get-autostart', () => isAutoStartEnabled());
 ipcMain.handle('widget:toggle-autostart', () => {
   const next = !isAutoStartEnabled();
