@@ -565,14 +565,23 @@ async function createKeepNote({ title = '', body = '' } = {}) {
   }
 
   const curUrl = keepHiddenWin.webContents.getURL() || '';
-  if (!curUrl.includes('keep.google.com')) {
+  if (!curUrl.includes('keep.google.com/u/0/#home')) {
     await keepHiddenWin.loadURL('https://keep.google.com/u/0/#home');
-    await new Promise((r) => setTimeout(r, 1500));
   }
 
-  const afterUrl = keepHiddenWin.webContents.getURL() || '';
-  if (afterUrl.includes('accounts.google.com') || afterUrl.includes('workspace.google.com')) {
-    throw new Error('먼저 Google Keep에 로그인해 주세요.');
+  // Keep 홈 화면 및 작성창이 로드될 때까지 최대 6초 대기
+  for (let i = 0; i < 12; i++) {
+    const u = keepHiddenWin.webContents.getURL() || '';
+    if (u.includes('accounts.google.com') || u.includes('workspace.google.com')) {
+      throw new Error('먼저 Google Keep에 로그인해 주세요.');
+    }
+    const ready = await keepHiddenWin.webContents.executeJavaScript(`
+      Boolean(
+        document.querySelector('[aria-label*="메모 작성"], [aria-label*="Take a note"], [role="textbox"]')
+      )
+    `).catch(() => false);
+    if (ready) break;
+    await new Promise((r) => setTimeout(r, 500));
   }
 
   const script = `
@@ -581,50 +590,81 @@ async function createKeepNote({ title = '', body = '' } = {}) {
       const titleText = ${JSON.stringify(cleanTitle)};
       const bodyText = ${JSON.stringify(cleanBody)};
 
-      // 1. 메모 작성창 열기
-      const trigger =
-        document.querySelector('[aria-label="메모 작성..."]') ||
-        document.querySelector('[aria-label="Take a note..."]') ||
+      function isVisible(el) {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 10 && r.height > 10;
+      }
+
+      // 1. 메모 작성창 열기 (부분 일치 + role="textbox" + 텍스트 탐색)
+      let trigger =
+        Array.from(document.querySelectorAll('[aria-label*="메모 작성"], [aria-label*="Take a note"]')).find(isVisible) ||
         Array.from(document.querySelectorAll('div, span')).find(el => {
+          if (!isVisible(el)) return false;
           const t = (el.textContent || '').trim();
-          return el.children.length === 0 && (t === '메모 작성...' || t === 'Take a note...');
-        });
-      if (!trigger) return { ok: false, error: '메모 작성창을 찾지 못했습니다.' };
+          return el.children.length === 0 && (t.includes('메모 작성') || t.includes('Take a note'));
+        }) ||
+        Array.from(document.querySelectorAll('[role="textbox"]')).find(isVisible);
+
+      if (!trigger) {
+        return { ok: false, error: 'Keep 화면이 아직 준비되지 않았습니다. 잠시 후 다시 시도해 주세요.' };
+      }
+
+      trigger.focus();
       trigger.click();
-      await wait(450);
+      await wait(550);
 
-      // 2. 제목 입력
-      if (titleText) {
-        const titleEl =
-          document.querySelector('[role="textbox"][aria-label="제목"]') ||
-          document.querySelector('[role="textbox"][aria-label="Title"]');
-        if (titleEl) {
-          titleEl.focus();
-          document.execCommand('insertText', false, titleText);
-          await wait(120);
-        }
+      // 2. 열린 작성창에서 제목/본문 입력칸 찾기
+      const visibleBoxes = Array.from(document.querySelectorAll('[role="textbox"], [contenteditable="true"]')).filter(isVisible);
+
+      const titleEl =
+        visibleBoxes.find(el => /제목|Title/i.test(el.getAttribute('aria-label') || '')) ||
+        (visibleBoxes.length >= 2 ? visibleBoxes[0] : null);
+
+      const bodyEl =
+        visibleBoxes.find(el => /메모 작성|Take a note/i.test(el.getAttribute('aria-label') || '')) ||
+        (visibleBoxes.length >= 2 ? visibleBoxes[1] : visibleBoxes[0]);
+
+      if (!bodyEl && !titleEl) {
+        return { ok: false, error: '메모 입력칸을 열지 못했습니다. Keep 창에서 작성해 주세요.' };
       }
 
-      // 3. 본문 입력
-      if (bodyText) {
-        const bodyEl =
-          document.querySelector('[role="textbox"][aria-label="메모 작성..."]') ||
-          document.querySelector('[role="textbox"][aria-label="Take a note..."]');
-        if (bodyEl) {
-          bodyEl.focus();
-          document.execCommand('insertText', false, bodyText);
-          await wait(120);
+      function typeInto(el, text) {
+        if (!el || !text) return;
+        el.focus();
+        const ok = document.execCommand('insertText', false, text);
+        if (!ok || !(el.innerText || '').trim()) {
+          el.textContent = text;
         }
+        el.dispatchEvent(new Event('input', { bubbles: true }));
       }
 
-      // 4. 닫기 버튼 클릭해 저장
-      await wait(200);
+      if (titleText && titleEl) {
+        typeInto(titleEl, titleText);
+        await wait(150);
+      }
+
+      if (bodyText && bodyEl) {
+        typeInto(bodyEl, bodyText);
+        await wait(150);
+      } else if (titleText && !titleEl && bodyEl) {
+        typeInto(bodyEl, titleText);
+        await wait(150);
+      }
+
+      // 3. 닫기 버튼 클릭해 저장 (없으면 바깥 클릭)
+      await wait(250);
       const closeBtn = Array.from(document.querySelectorAll('[role="button"], button')).find(el => {
+        if (!isVisible(el)) return false;
         const t = (el.textContent || '').trim();
         return t === '닫기' || t === 'Close';
       });
-      if (closeBtn) closeBtn.click();
-      await wait(700);
+      if (closeBtn) {
+        closeBtn.click();
+      } else {
+        document.body.click();
+      }
+      await wait(800);
       return { ok: true };
     })();
   `;
