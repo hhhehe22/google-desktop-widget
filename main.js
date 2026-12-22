@@ -3,13 +3,6 @@ const path = require('path');
 const fs = require('fs');
 
 const REMOTE_URL = 'https://hhhehe22.github.io/google-desktop-widget/';
-const CHROME_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-// 구글 로그인 차단 우회용 Firefox User-Agent
-const FIREFOX_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0';
-
-app.userAgentFallback = CHROME_UA;
 
 let win = null;
 let loginWin = null;
@@ -96,7 +89,6 @@ function loadWidgetUI() {
   });
 }
 
-// 전용 구글 로그인 팝업 창
 function openLoginWindow() {
   if (loginWin) {
     loginWin.focus();
@@ -115,9 +107,8 @@ function openLoginWindow() {
     }
   });
 
-  loginWin.loadURL('https://accounts.google.com/ServiceLogin?continue=https://myaccount.google.com/', {
-    userAgent: FIREFOX_UA
-  });
+  // Electron 기본 User-Agent 그대로 로그인 페이지 로드
+  loginWin.loadURL('https://accounts.google.com/ServiceLogin?continue=https://myaccount.google.com/');
 
   const handleNav = (_, url) => {
     if (url.startsWith('https://myaccount.google.com')) {
@@ -134,24 +125,6 @@ function openLoginWindow() {
 }
 
 function createWidget() {
-  const googleSession = session.fromPartition('persist:google');
-  googleSession.setUserAgent(CHROME_UA);
-
-  // 구글 로그인 도메인에서만 Electron 식별 헤더 제거 및 Firefox UA 적용
-  googleSession.webRequest.onBeforeSendHeaders(
-    { urls: ['*://accounts.google.com/*'] },
-    (details, callback) => {
-      for (const key of Object.keys(details.requestHeaders)) {
-        const lower = key.toLowerCase();
-        if (lower.startsWith('sec-ch-ua') || lower === 'user-agent') {
-          delete details.requestHeaders[key];
-        }
-      }
-      details.requestHeaders['User-Agent'] = FIREFOX_UA;
-      callback({ requestHeaders: details.requestHeaders });
-    }
-  );
-
   const bounds = loadBounds();
 
   win = new BrowserWindow({
