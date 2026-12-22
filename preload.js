@@ -35,6 +35,7 @@ contextBridge.exposeInMainWorld('widgetAPI', {
   // Google Keep 백그라운드 동기화 & 팝업
   getCachedKeep: () => ipcRenderer.invoke('keep:cached'),
   syncKeep: () => ipcRenderer.invoke('keep:sync'),
+  createKeepNote: (params) => ipcRenderer.invoke('keep:create', params),
   openKeepWindow: (opts) => ipcRenderer.invoke('keep:open', opts || {}),
   logoutKeep: () => ipcRenderer.invoke('keep:logout'),
   onKeepUpdated: (cb) => {

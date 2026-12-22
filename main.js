@@ -356,9 +356,9 @@ const KEEP_SCRAPER_JS = `
 
     // 1) 사이드바 라벨 목록 추출
     const labelSet = new Set();
-    const skipLabels = new Set(['메모', '알림', '라벨 수정', '보관처리', '휴지통', 'Notes', 'Reminders', 'Edit labels', 'Archive', 'Trash', 'Google Keep']);
-    document.querySelectorAll('[role="navigation"] [role="menuitem"], [role="navigation"] li, [role="navigation"] a').forEach((el) => {
-      const txt = (el.textContent || '').trim();
+    const skipLabels = new Set(['메모', '알림', '라벨 수정', '보관처리', '휴지통', 'Notes', 'Reminders', 'Edit labels', 'Archive', 'Trash', 'Google Keep', '기본 메뉴', 'Main menu']);
+    document.querySelectorAll('[role="navigation"] [role="menuitem"], [role="navigation"] li, [role="navigation"] a, a[href*="#label/"]').forEach((el) => {
+      const txt = (el.innerText || el.textContent || '').trim();
       if (txt && txt.length <= 28 && !skipLabels.has(txt) && !txt.includes('\\n')) {
         labelSet.add(txt);
       }
@@ -381,16 +381,24 @@ const KEEP_SCRAPER_JS = `
       return 'gray';
     }
 
-    // 3) 메모 카드 탐지 (작성창 제외)
+    // 3) 메모 카드 탐지 (작성창 완전 제외)
     const rawCards = Array.from(document.querySelectorAll('.IZ65Hb-n0tgWb'));
     const notes = [];
     const seen = new Set();
 
     rawCards.forEach((card, idx) => {
-      // 메모 작성창(상단 Take a note / 메모 작성) 제외
       const cardText = (card.innerText || '').trim();
       if (!cardText) return;
-      if (card.querySelector('[aria-label*="메모 작성"], [aria-label*="Take a note"]')) return;
+      // 상단 "메모 작성..." / "Take a note..." 입력창 제외
+      if (
+        cardText === '메모 작성...' ||
+        cardText === 'Take a note...' ||
+        cardText.startsWith('메모 작성...') ||
+        cardText.startsWith('Take a note...') ||
+        card.querySelector('[aria-label*="메모 작성"], [aria-label*="Take a note"]')
+      ) {
+        return;
+      }
       const rect = card.getBoundingClientRect();
       if (rect.width < 120 || rect.height < 40) return;
 
@@ -398,10 +406,32 @@ const KEEP_SCRAPER_JS = `
       const unpinBtn = card.querySelector('[aria-label*="고정 해제"], [aria-label*="Unpin"]');
       const pinned = Boolean(unpinBtn);
 
+      // 카드 내 라벨 추출 (라벨 삭제 버튼 기준 + 칩 기준)
+      const cardLabels = [];
+      card.querySelectorAll('[aria-label*="라벨 삭제"], [aria-label*="Remove label"]').forEach((delBtn) => {
+        const chip = delBtn.parentElement;
+        if (chip) {
+          const t = (chip.innerText || '').trim();
+          if (t && t.length <= 28 && !t.includes('\\n')) {
+            if (!cardLabels.includes(t)) cardLabels.push(t);
+            labelSet.add(t);
+          }
+        }
+      });
+      card.querySelectorAll('[role="link"], .Q0hgme-LgbsSe, .XKSfm-L9AdLc').forEach((chip) => {
+        const t = (chip.innerText || '').trim();
+        if (t && t.length <= 24 && !t.includes('\\n') && labelSet.has(t)) {
+          if (!cardLabels.includes(t)) cardLabels.push(t);
+        }
+      });
+
       // 제목 추출
       let title = '';
       const titleEl = card.querySelector('.r4nke-YPqjbf, [role="heading"]');
-      if (titleEl) title = (titleEl.innerText || '').trim();
+      if (titleEl) {
+        const tt = (titleEl.innerText || '').trim();
+        if (tt && tt !== '메모 작성...' && tt !== 'Take a note...') title = tt;
+      }
 
       // 체크리스트 추출
       const checklist = [];
@@ -418,29 +448,17 @@ const KEEP_SCRAPER_JS = `
         if (text) checklist.push({ text, checked });
       });
 
-      // 본문 추출 (체크리스트가 없을 때 위주)
+      // 본문 추출
       let body = '';
       const bodyEl = card.querySelector('.h1U9Be-YPqjbf, .Q0hgme-yfqBxc');
       if (bodyEl) {
         body = (bodyEl.innerText || '').trim();
       } else if (checklist.length === 0) {
-        const lines = cardText.split('\\n').map(s => s.trim()).filter(Boolean);
+        const lines = cardText.split('\\n').map(s => s.trim()).filter(s => s && !cardLabels.includes(s));
         if (title && lines[0] === title) lines.shift();
         body = lines.slice(0, 6).join('\\n');
       }
 
-      // 카드 내 라벨 추출
-      const cardLabels = [];
-      card.querySelectorAll('[role="link"], .Q0hgme-LgbsSe, .XKSfm-L9AdLc').forEach((chip) => {
-        const t = (chip.innerText || '').trim();
-        if (t && t.length <= 24 && t !== title && !t.includes('\\n')) {
-          if (labelSet.size === 0 || labelSet.has(t)) {
-            if (!cardLabels.includes(t)) cardLabels.push(t);
-          }
-        }
-      });
-
-      // 카드 배경색
       const surface = card.querySelector('.IZ65Hb-TBnied') || card;
       const bgColor = getComputedStyle(surface).backgroundColor;
       const color = mapColor(bgColor);
@@ -461,7 +479,6 @@ const KEEP_SCRAPER_JS = `
       });
     });
 
-    // 고정 메모가 위로 오도록 정렬
     notes.sort((a, b) => Number(b.pinned) - Number(a.pinned));
 
     return {
@@ -523,6 +540,103 @@ async function syncKeepNotes() {
   } finally {
     keepSyncInProgress = false;
   }
+}
+
+
+async function createKeepNote({ title = '', body = '' } = {}) {
+  const cleanTitle = String(title || '').trim();
+  const cleanBody = String(body || '').trim();
+  if (!cleanTitle && !cleanBody) {
+    throw new Error('제목 또는 내용을 입력해 주세요.');
+  }
+
+  if (!keepHiddenWin || keepHiddenWin.isDestroyed()) {
+    keepHiddenWin = new BrowserWindow({
+      width: 1280,
+      height: 960,
+      show: false,
+      webPreferences: {
+        partition: 'persist:google',
+        contextIsolation: true,
+        nodeIntegration: false
+      }
+    });
+    keepHiddenWin.on('closed', () => { keepHiddenWin = null; });
+  }
+
+  const curUrl = keepHiddenWin.webContents.getURL() || '';
+  if (!curUrl.includes('keep.google.com')) {
+    await keepHiddenWin.loadURL('https://keep.google.com/u/0/#home');
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+
+  const afterUrl = keepHiddenWin.webContents.getURL() || '';
+  if (afterUrl.includes('accounts.google.com') || afterUrl.includes('workspace.google.com')) {
+    throw new Error('먼저 Google Keep에 로그인해 주세요.');
+  }
+
+  const script = `
+    (async function() {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const titleText = ${JSON.stringify(cleanTitle)};
+      const bodyText = ${JSON.stringify(cleanBody)};
+
+      // 1. 메모 작성창 열기
+      const trigger =
+        document.querySelector('[aria-label="메모 작성..."]') ||
+        document.querySelector('[aria-label="Take a note..."]') ||
+        Array.from(document.querySelectorAll('div, span')).find(el => {
+          const t = (el.textContent || '').trim();
+          return el.children.length === 0 && (t === '메모 작성...' || t === 'Take a note...');
+        });
+      if (!trigger) return { ok: false, error: '메모 작성창을 찾지 못했습니다.' };
+      trigger.click();
+      await wait(450);
+
+      // 2. 제목 입력
+      if (titleText) {
+        const titleEl =
+          document.querySelector('[role="textbox"][aria-label="제목"]') ||
+          document.querySelector('[role="textbox"][aria-label="Title"]');
+        if (titleEl) {
+          titleEl.focus();
+          document.execCommand('insertText', false, titleText);
+          await wait(120);
+        }
+      }
+
+      // 3. 본문 입력
+      if (bodyText) {
+        const bodyEl =
+          document.querySelector('[role="textbox"][aria-label="메모 작성..."]') ||
+          document.querySelector('[role="textbox"][aria-label="Take a note..."]');
+        if (bodyEl) {
+          bodyEl.focus();
+          document.execCommand('insertText', false, bodyText);
+          await wait(120);
+        }
+      }
+
+      // 4. 닫기 버튼 클릭해 저장
+      await wait(200);
+      const closeBtn = Array.from(document.querySelectorAll('[role="button"], button')).find(el => {
+        const t = (el.textContent || '').trim();
+        return t === '닫기' || t === 'Close';
+      });
+      if (closeBtn) closeBtn.click();
+      await wait(700);
+      return { ok: true };
+    })();
+  `;
+
+  const res = await keepHiddenWin.webContents.executeJavaScript(script);
+  if (!res || !res.ok) {
+    throw new Error(res?.error || 'Keep 메모 저장에 실패했습니다.');
+  }
+
+  // 저장 직후 재동기화
+  const updated = await syncKeepNotes();
+  return { ok: true, data: updated };
 }
 
 function openKeepPopup(opts = {}) {
@@ -879,6 +993,7 @@ ipcMain.handle('tasks:delete', async (_, { taskListId = '@default', taskId }) =>
 // Google Keep
 ipcMain.handle('keep:cached', () => loadKeepCache());
 ipcMain.handle('keep:sync', () => syncKeepNotes());
+ipcMain.handle('keep:create', (_, params) => createKeepNote(params));
 ipcMain.handle('keep:open', (_, opts) => {
   openKeepPopup(opts);
   return { ok: true };
