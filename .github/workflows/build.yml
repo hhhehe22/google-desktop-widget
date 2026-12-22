@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '배포 버전 (예: v2.0.0)'
+        description: '배포 버전 (예: v2.1.0)'
         required: true
-        default: 'v2.0.0'
+        default: 'v2.1.0'
 
 permissions:
   contents: write
@@ -39,12 +39,6 @@ jobs:
         run: npm run build
 
       - name: GitHub Releases에 EXE 자동 업로드
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.inputs.version }}
-          name: Google Desktop Widget ${{ github.event.inputs.version }}
-          files: dist/GoogleWidget.exe
-- name: GitHub Releases에 EXE 자동 업로드
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.version }}
