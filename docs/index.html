@@ -162,6 +162,7 @@
       <webview
         id="wv-cal"
         src="https://calendar.google.com/calendar/u/0/r/agenda"
+        data-home="https://calendar.google.com/calendar/u/0/r/agenda"
         partition="persist:google"
         useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
       ></webview>
@@ -176,6 +177,7 @@
       <webview
         id="wv-task"
         src="https://tasks.google.com/"
+        data-home="https://tasks.google.com/"
         partition="persist:google"
         useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
       ></webview>
@@ -190,6 +192,7 @@
       <webview
         id="wv-keep"
         src="https://keep.google.com/"
+        data-home="https://keep.google.com/"
         partition="persist:google"
         useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
       ></webview>
@@ -199,8 +202,24 @@
   <script>
     const webviews = document.querySelectorAll('webview');
     const api = window.widgetAPI;
+    let sawLoginScreen = false;
+    let isSyncing = false;
 
-    // 좁은 위젯 폭에 맞게 85% 배율 적용 및 스크롤바 슬림화
+    function isLoggedInUrl(url) {
+      return (
+        url.startsWith('https://calendar.google.com/') ||
+        url.startsWith('https://tasks.google.com/') ||
+        url.startsWith('https://keep.google.com/')
+      );
+    }
+
+    function needsRedirect(url) {
+      return (
+        url.includes('workspace.google.com') ||
+        url.includes('accounts.google.com')
+      );
+    }
+
     webviews.forEach((wv) => {
       wv.addEventListener('dom-ready', () => {
         wv.setZoomFactor(0.85);
@@ -209,10 +228,41 @@
           ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
         `);
       });
+
+      // 한 곳에서 로그인을 마치면 나머지 2개 카드도 자동으로 본래 앱 화면으로 전환
+      wv.addEventListener('did-navigate', (e) => {
+        if (needsRedirect(e.url)) {
+          sawLoginScreen = true;
+          return;
+        }
+
+        if (sawLoginScreen && !isSyncing && isLoggedInUrl(e.url)) {
+          isSyncing = true;
+          setTimeout(() => {
+            if (isLoggedInUrl(wv.getURL())) {
+              webviews.forEach((other) => {
+                if (other === wv) return;
+                if (needsRedirect(other.getURL())) {
+                  other.loadURL(other.dataset.home);
+                }
+              });
+            }
+            setTimeout(() => {
+              isSyncing = false;
+            }, 3000);
+          }, 500);
+        }
+      });
     });
 
     function reloadAll() {
-      webviews.forEach((wv) => wv.reload());
+      webviews.forEach((wv) => {
+        if (needsRedirect(wv.getURL())) {
+          wv.loadURL(wv.dataset.home);
+        } else {
+          wv.reload();
+        }
+      });
     }
 
     function toggleCard(id) {
@@ -238,7 +288,6 @@
       document.getElementById('btn-auto').classList.toggle('active', enabled);
     }
 
-    // 초기 자동실행 버튼 상태 반영
     (async () => {
       if (api) {
         const enabled = await api.getAutoStart();
