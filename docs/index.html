@@ -801,6 +801,7 @@
     }
     .task-title {
       flex: 1;
+      cursor: pointer;
       min-width: 0;
       font-size: calc(12.5px * var(--ui-scale));
       font-weight: 500;
@@ -1719,28 +1720,32 @@
     </div>
   </div>
 
-  <!-- 4) 할 일 추가 모달 -->
+  <!-- 4) 할 일 추가 / 수정 모달 -->
   <div class="modal-backdrop" id="task-modal" onclick="if(event.target===this) closeModal('task-modal')">
     <div class="modal-card">
       <div class="modal-header">
-        <span>새 할 일 추가</span>
+        <span id="task-modal-title">새 할 일 추가</span>
         <button class="ghost-btn" onclick="closeModal('task-modal')">취소</button>
       </div>
       <div class="field-group">
         <div class="field-label">할 일 내용</div>
-        <input type="text" class="text-input" id="task-title-input" placeholder="예: 수업 자료 정리" />
+        <input type="text" class="text-input" id="task-title-input" placeholder="예: 수업 자료 정리" onkeydown="if(event.key==='Enter') submitTaskModal()" />
       </div>
       <div class="field-group">
-        <div class="field-label">기한 (선택)</div>
+        <div class="field-label">
+          <span>기한 (선택)</span>
+          <button type="button" class="ghost-btn" style="padding:1px 7px;font-size:10px;" onclick="document.getElementById('task-due-input').value=''">기한 지우기</button>
+        </div>
         <input type="date" class="text-input" id="task-due-input" />
       </div>
       <div class="field-group">
         <div class="field-label">세부 메모 (선택)</div>
-        <textarea class="textarea-input" id="task-notes-input" rows="2"></textarea>
+        <textarea class="textarea-input" id="task-notes-input" rows="3" placeholder="세부 내용을 입력하세요"></textarea>
       </div>
       <div class="modal-footer">
+        <button class="full-btn danger hidden" id="btn-task-modal-del" onclick="deleteEditingTask()">삭제</button>
         <button class="full-btn" onclick="closeModal('task-modal')">취소</button>
-        <button class="full-btn primary" onclick="submitNewTask()">할 일 저장</button>
+        <button class="full-btn primary" id="btn-task-modal-save" onclick="submitTaskModal()">할 일 저장</button>
       </div>
     </div>
   </div>
@@ -1828,6 +1833,7 @@
     let tasks = [];
     let keepData = { loggedIn: false, notes: [], labels: [], updatedAt: null };
     let activeMemoForCopy = '';
+    let editingTaskId = null;
 
     function loadState() {
       try {
@@ -2778,7 +2784,7 @@
             <button class="task-check" onclick="toggleTaskComplete('${escapeHtml(t.id)}', ${!t.completed})">
               <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
             </button>
-            <span class="task-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+            <span class="task-title" title="${escapeHtml(t.title)} (클릭해서 수정)" onclick="openEditTaskModal('${escapeHtml(t.id)}')">${escapeHtml(t.title)}</span>
             ${!t.completed ? formatDueBadge(t.due) : ''}
             <button class="task-star ${isStarred ? 'starred' : ''}" title="별표" onclick="toggleTaskStar('${escapeHtml(t.id)}')">
               <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -2818,6 +2824,10 @@
 
     function openAddTaskModal() {
       if (!auth.loggedIn && !isPreview) return handleGoogleLogin();
+      editingTaskId = null;
+      document.getElementById('task-modal-title').textContent = '새 할 일 추가';
+      document.getElementById('btn-task-modal-save').textContent = '할 일 저장';
+      document.getElementById('btn-task-modal-del').classList.add('hidden');
       document.getElementById('task-title-input').value = '';
       document.getElementById('task-due-input').value = '';
       document.getElementById('task-notes-input').value = '';
@@ -2825,12 +2835,63 @@
       setTimeout(() => document.getElementById('task-title-input').focus(), 60);
     }
 
-    async function submitNewTask() {
+    function openEditTaskModal(taskId) {
+      const item = tasks.find((t) => t.id === taskId);
+      if (!item) return;
+      editingTaskId = taskId;
+      document.getElementById('task-modal-title').textContent = '할 일 수정';
+      document.getElementById('btn-task-modal-save').textContent = '수정 저장';
+      document.getElementById('btn-task-modal-del').classList.remove('hidden');
+      document.getElementById('task-title-input').value = item.title || '';
+      document.getElementById('task-due-input').value = item.due ? item.due.slice(0, 10) : '';
+      document.getElementById('task-notes-input').value = item.notes || '';
+      openModal('task-modal');
+      setTimeout(() => document.getElementById('task-title-input').focus(), 60);
+    }
+
+    async function submitTaskModal() {
       const title = document.getElementById('task-title-input').value.trim();
       const dueDate = document.getElementById('task-due-input').value;
       const notes = document.getElementById('task-notes-input').value.trim();
       if (!title) return showToast('할 일 내용을 입력해 주세요.');
 
+      // 수정 모드
+      if (editingTaskId) {
+        const patch = {
+          title,
+          notes,
+          due: dueDate ? `${dueDate}T00:00:00.000Z` : null
+        };
+        const targetId = editingTaskId;
+
+        if (isPreview) {
+          const item = tasks.find((t) => t.id === targetId);
+          if (item) {
+            item.title = title;
+            item.notes = notes;
+            item.due = patch.due || '';
+          }
+          closeModal('task-modal');
+          renderTasks();
+          return showToast('할 일이 수정되었습니다.');
+        }
+
+        try {
+          await api.updateTask({
+            taskListId: state.activeTaskListId || '@default',
+            taskId: targetId,
+            patch
+          });
+          closeModal('task-modal');
+          await loadTasksData();
+          showToast('할 일이 수정되었습니다.');
+        } catch (err) {
+          showToast(err.message || '할 일 수정 실패');
+        }
+        return;
+      }
+
+      // 새로 추가 모드
       const taskObj = { title };
       if (notes) taskObj.notes = notes;
       if (dueDate) taskObj.due = `${dueDate}T00:00:00.000Z`;
@@ -2848,6 +2909,14 @@
       } catch (err) {
         showToast(err.message || '할 일 추가 실패');
       }
+    }
+
+    async function deleteEditingTask() {
+      if (!editingTaskId) return;
+      const id = editingTaskId;
+      closeModal('task-modal');
+      await deleteTaskItem(id);
+      showToast('할 일을 삭제했습니다.');
     }
 
     async function toggleTaskComplete(taskId, completed) {
