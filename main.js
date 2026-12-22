@@ -456,7 +456,7 @@ const KEEP_SCRAPER_JS = `
       } else if (checklist.length === 0) {
         const lines = cardText.split('\\n').map(s => s.trim()).filter(s => s && !cardLabels.includes(s));
         if (title && lines[0] === title) lines.shift();
-        body = lines.slice(0, 6).join('\\n');
+        body = lines.join('\\n');
       }
 
       const surface = card.querySelector('.IZ65Hb-TBnied') || card;
@@ -470,9 +470,9 @@ const KEEP_SCRAPER_JS = `
 
       notes.push({
         id: 'keep_' + idx,
-        title: title.slice(0, 80),
-        body: body.slice(0, 400),
-        checklist: checklist.slice(0, 8),
+        title: title.slice(0, 200),
+        body: body.slice(0, 10000),
+        checklist: checklist.slice(0, 100),
         labels: cardLabels,
         pinned,
         color
