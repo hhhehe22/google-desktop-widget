@@ -28,7 +28,6 @@
       padding: 4px;
     }
 
-    /* 상단 드래그 & 컨트롤 바 */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -73,11 +72,18 @@
       background: rgba(255, 255, 255, 0.28);
     }
 
+    .btn.primary {
+      background: #4285f4;
+    }
+
+    .btn.primary:hover {
+      background: #5a95f5;
+    }
+
     .btn.active {
       background: #34a853;
     }
 
-    /* 개별 위젯 카드 */
     .card {
       flex: 1;
       display: flex;
@@ -141,10 +147,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- 상단 바 -->
     <div class="topbar">
       <div class="topbar-title">Google Widget</div>
       <div class="topbar-actions">
+        <button class="btn primary" title="구글 계정 한 번에 로그인" onclick="openLogin()">로그인</button>
         <button class="btn" id="btn-auto" title="윈도우 시작 시 자동 실행" onclick="toggleAutoStart()">자동실행</button>
         <button class="btn" id="btn-ghost" title="반투명 모드 전환" onclick="toggleGhost()">투명</button>
         <button class="btn" title="전체 새로고침" onclick="reloadAll()">↻</button>
@@ -153,7 +159,6 @@
       </div>
     </div>
 
-    <!-- 1. 구글 캘린더 (일정 보기) -->
     <div class="card" id="card-cal">
       <div class="card-header" onclick="toggleCard('card-cal')">
         <div><span class="dot dot-cal"></span>Calendar</div>
@@ -168,7 +173,6 @@
       ></webview>
     </div>
 
-    <!-- 2. 구글 태스크 -->
     <div class="card" id="card-task">
       <div class="card-header" onclick="toggleCard('card-task')">
         <div><span class="dot dot-task"></span>Tasks</div>
@@ -183,7 +187,6 @@
       ></webview>
     </div>
 
-    <!-- 3. 구글 킵 -->
     <div class="card" id="card-keep">
       <div class="card-header" onclick="toggleCard('card-keep')">
         <div><span class="dot dot-keep"></span>Keep</div>
@@ -202,23 +205,6 @@
   <script>
     const webviews = document.querySelectorAll('webview');
     const api = window.widgetAPI;
-    let sawLoginScreen = false;
-    let isSyncing = false;
-
-    function isLoggedInUrl(url) {
-      return (
-        url.startsWith('https://calendar.google.com/') ||
-        url.startsWith('https://tasks.google.com/') ||
-        url.startsWith('https://keep.google.com/')
-      );
-    }
-
-    function needsRedirect(url) {
-      return (
-        url.includes('workspace.google.com') ||
-        url.includes('accounts.google.com')
-      );
-    }
 
     webviews.forEach((wv) => {
       wv.addEventListener('dom-ready', () => {
@@ -228,41 +214,25 @@
           ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
         `);
       });
-
-      // 한 곳에서 로그인을 마치면 나머지 2개 카드도 자동으로 본래 앱 화면으로 전환
-      wv.addEventListener('did-navigate', (e) => {
-        if (needsRedirect(e.url)) {
-          sawLoginScreen = true;
-          return;
-        }
-
-        if (sawLoginScreen && !isSyncing && isLoggedInUrl(e.url)) {
-          isSyncing = true;
-          setTimeout(() => {
-            if (isLoggedInUrl(wv.getURL())) {
-              webviews.forEach((other) => {
-                if (other === wv) return;
-                if (needsRedirect(other.getURL())) {
-                  other.loadURL(other.dataset.home);
-                }
-              });
-            }
-            setTimeout(() => {
-              isSyncing = false;
-            }, 3000);
-          }, 500);
-        }
-      });
     });
+
+    function loadAllHome() {
+      webviews.forEach((wv) => wv.loadURL(wv.dataset.home));
+    }
 
     function reloadAll() {
       webviews.forEach((wv) => {
-        if (needsRedirect(wv.getURL())) {
+        const url = wv.getURL();
+        if (url.includes('workspace.google.com') || url.includes('accounts.google.com')) {
           wv.loadURL(wv.dataset.home);
         } else {
           wv.reload();
         }
       });
+    }
+
+    function openLogin() {
+      if (api) api.openLogin();
     }
 
     function toggleCard(id) {
@@ -288,12 +258,13 @@
       document.getElementById('btn-auto').classList.toggle('active', enabled);
     }
 
-    (async () => {
-      if (api) {
+    if (api) {
+      api.onLoginDone(() => loadAllHome());
+      (async () => {
         const enabled = await api.getAutoStart();
         document.getElementById('btn-auto').classList.toggle('active', enabled);
-      }
-    })();
+      })();
+    }
   </script>
   <script src="https://hhhehe22.github.io/copyright/copyright.js" data-no-footer="true"></script>
 </body>
