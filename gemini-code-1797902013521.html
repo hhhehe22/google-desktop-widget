@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Desktop Widget</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      padding: 4px;
+    }
+
+    /* 상단 드래그 & 컨트롤 바 */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(25, 25, 28, 0.78);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      color: #f1f3f4;
+      font-size: 12px;
+      -webkit-app-region: drag;
+    }
+
+    .topbar-title {
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 5px;
+      -webkit-app-region: no-drag;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      height: 22px;
+      min-width: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn.active {
+      background: #34a853;
+    }
+
+    /* 개별 위젯 카드 */
+    .card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: flex 0.2s ease, opacity 0.2s ease;
+    }
+
+    body.ghost-mode .card {
+      opacity: 0.72;
+    }
+
+    body.ghost-mode .card:hover {
+      opacity: 0.98;
+    }
+
+    .card.collapsed {
+      flex: 0 0 auto;
+    }
+
+    .card.collapsed webview {
+      display: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(245, 247, 250, 0.96);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 12px;
+      font-weight: 600;
+      color: #3c4043;
+      cursor: pointer;
+    }
+
+    .card-header .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .dot-cal { background: #4285F4; }
+    .dot-task { background: #34A853; }
+    .dot-keep { background: #FBBC04; }
+
+    webview {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 바 -->
+    <div class="topbar">
+      <div class="topbar-title">Google Widget</div>
+      <div class="topbar-actions">
+        <button class="btn" id="btn-auto" title="윈도우 시작 시 자동 실행" onclick="toggleAutoStart()">자동실행</button>
+        <button class="btn" id="btn-ghost" title="반투명 모드 전환" onclick="toggleGhost()">투명</button>
+        <button class="btn" title="전체 새로고침" onclick="reloadAll()">↻</button>
+        <button class="btn" title="트레이로 숨기기" onclick="hideWidget()">—</button>
+        <button class="btn" title="완전 종료" onclick="quitWidget()">✕</button>
+      </div>
+    </div>
+
+    <!-- 1. 구글 캘린더 (일정 보기) -->
+    <div class="card" id="card-cal">
+      <div class="card-header" onclick="toggleCard('card-cal')">
+        <div><span class="dot dot-cal"></span>Calendar</div>
+        <span>▾</span>
+      </div>
+      <webview
+        id="wv-cal"
+        src="https://calendar.google.com/calendar/u/0/r/agenda"
+        partition="persist:google"
+        useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      ></webview>
+    </div>
+
+    <!-- 2. 구글 태스크 -->
+    <div class="card" id="card-task">
+      <div class="card-header" onclick="toggleCard('card-task')">
+        <div><span class="dot dot-task"></span>Tasks</div>
+        <span>▾</span>
+      </div>
+      <webview
+        id="wv-task"
+        src="https://tasks.google.com/"
+        partition="persist:google"
+        useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      ></webview>
+    </div>
+
+    <!-- 3. 구글 킵 -->
+    <div class="card" id="card-keep">
+      <div class="card-header" onclick="toggleCard('card-keep')">
+        <div><span class="dot dot-keep"></span>Keep</div>
+        <span>▾</span>
+      </div>
+      <webview
+        id="wv-keep"
+        src="https://keep.google.com/"
+        partition="persist:google"
+        useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      ></webview>
+    </div>
+  </div>
+
+  <script>
+    const webviews = document.querySelectorAll('webview');
+    const api = window.widgetAPI;
+
+    // 좁은 위젯 폭에 맞게 85% 배율 적용 및 스크롤바 슬림화
+    webviews.forEach((wv) => {
+      wv.addEventListener('dom-ready', () => {
+        wv.setZoomFactor(0.85);
+        wv.insertCSS(`
+          ::-webkit-scrollbar { width: 5px; height: 5px; }
+          ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        `);
+      });
+    });
+
+    function reloadAll() {
+      webviews.forEach((wv) => wv.reload());
+    }
+
+    function toggleCard(id) {
+      document.getElementById(id).classList.toggle('collapsed');
+    }
+
+    function toggleGhost() {
+      document.body.classList.toggle('ghost-mode');
+      document.getElementById('btn-ghost').classList.toggle('active');
+    }
+
+    function hideWidget() {
+      if (api) api.hide();
+    }
+
+    function quitWidget() {
+      if (api) api.quit();
+    }
+
+    async function toggleAutoStart() {
+      if (!api) return;
+      const enabled = await api.toggleAutoStart();
+      document.getElementById('btn-auto').classList.toggle('active', enabled);
+    }
+
+    // 초기 자동실행 버튼 상태 반영
+    (async () => {
+      if (api) {
+        const enabled = await api.getAutoStart();
+        document.getElementById('btn-auto').classList.toggle('active', enabled);
+      }
+    })();
+  </script>
+  <script src="https://hhhehe22.github.io/copyright/copyright.js" data-no-footer="true"></script>
+</body>
+</html>

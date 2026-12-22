@@ -1,0 +1,29 @@
+{
+  "name": "google-desktop-widget",
+  "version": "1.0.0",
+  "description": "Google Calendar, Tasks, Keep Desktop Widget",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hhhehe22.googlewidget",
+    "productName": "GoogleWidget",
+    "files": [
+      "main.js",
+      "preload.js",
+      "docs/index.html"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "GoogleWidget.exe"
+    }
+  }
+}

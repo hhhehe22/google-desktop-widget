@@ -1,0 +1,39 @@
+name: Build Windows Widget
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '배포 버전 (예: v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: 코드 불러오기
+        uses: actions/checkout@v4
+
+      - name: Node.js 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 패키지 설치
+        run: npm install
+
+      - name: Windows 포터블 EXE 빌드
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run build
+
+      - name: GitHub Releases에 EXE 자동 업로드
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.version }}
+          name: Google Desktop Widget ${{ github.event.inputs.version }}
+          files: dist/GoogleWidget.exe
