@@ -20,22 +20,9 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 function createTrayIcon() {
-  const size = 16;
-  const buf = Buffer.alloc(size * size * 4);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const idx = (y * size + x) * 4;
-      let r = 66, g = 133, b = 244;
-      if (x >= 8 && y < 8) { r = 234; g = 67; b = 53; }
-      else if (x < 8 && y >= 8) { r = 251; g = 188; b = 4; }
-      else if (x >= 8 && y >= 8) { r = 52; g = 168; b = 83; }
-      buf[idx] = b;
-      buf[idx + 1] = g;
-      buf[idx + 2] = r;
-      buf[idx + 3] = 255;
-    }
-  }
-  return nativeImage.createFromBitmap(buf, { width: size, height: size });
+  return nativeImage
+    .createFromPath(path.join(__dirname, 'icon.png'))
+    .resize({ width: 16, height: 16 });
 }
 
 const boundsFile = () => path.join(app.getPath('userData'), 'widget-bounds.json');
