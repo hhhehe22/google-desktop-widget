@@ -17,10 +17,12 @@
     "files": [
       "main.js",
       "preload.js",
+      "icon.png",
       "docs/index.html"
     ],
     "win": {
-      "target": "portable"
+      "target": "portable",
+      "icon": "icon.png"
     },
     "portable": {
       "artifactName": "GoogleWidget.exe"
