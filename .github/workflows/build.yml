@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '배포 버전 (예: v1.0.0)'
+        description: '배포 버전 (예: v2.0.0)'
         required: true
-        default: 'v1.0.0'
+        default: 'v2.0.0'
 
 permissions:
   contents: write
@@ -22,6 +22,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: OAuth 설정 파일 생성
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: |
+          node -e "const fs=require('fs'); const id=(process.env.GOOGLE_CLIENT_ID||'').trim(); const secret=(process.env.GOOGLE_CLIENT_SECRET||'').trim(); if(!id||!secret){ console.error('GitHub Secrets에 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 먼저 등록해 주세요.'); process.exit(1); } fs.writeFileSync('oauth-config.json', JSON.stringify({ clientId: id, clientSecret: secret }, null, 2));"
 
       - name: 패키지 설치
         run: npm install
