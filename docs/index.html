@@ -5,6 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Google Desktop Widget</title>
   <style>
+    /* 웹폰트 로드 */
+    @font-face {
+      font-family: 'Freesentation';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/Freesentation-4Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Freesentation';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/Freesentation-6SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Freesentation';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/Freesentation-7Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+    @import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap');
+
+    :root {
+      --accent: #4285f4;
+      --font-family: 'Freesentation', 'Malgun Gothic', sans-serif;
+      --widget-opacity: 0.96;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.65);
+      --header-bg: rgba(246, 248, 251, 0.96);
+      --header-text: #202124;
+      --sub-text: #5f6368;
+      --topbar-bg: rgba(28, 30, 34, 0.84);
+      --topbar-text: #f1f3f4;
+      --chip-bg: rgba(0, 0, 0, 0.06);
+      --chip-hover: rgba(0, 0, 0, 0.12);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    body[data-theme="dark"] {
+      --card-bg: rgba(30, 31, 34, 0.95);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --header-bg: rgba(38, 40, 44, 0.98);
+      --header-text: #e8eaed;
+      --sub-text: #9aa0a6;
+      --topbar-bg: rgba(18, 19, 22, 0.92);
+      --chip-bg: rgba(255, 255, 255, 0.1);
+      --chip-hover: rgba(255, 255, 255, 0.2);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    body[data-theme="glass"] {
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(255, 255, 255, 0.55);
+      --header-bg: rgba(255, 255, 255, 0.58);
+      --header-text: #1f2328;
+      --topbar-bg: rgba(24, 26, 30, 0.62);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,45 +75,90 @@
       width: 100%;
       height: 100%;
       background: transparent;
-      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      font-family: var(--font-family);
       overflow: hidden;
       user-select: none;
     }
 
-    .container {
+    .widget-root {
       display: flex;
       flex-direction: column;
-      gap: 10px;
       height: 100%;
       padding: 4px;
+      opacity: var(--widget-opacity);
+      transition: opacity 0.2s ease;
+    }
+
+    body.hover-solid .widget-root:hover {
+      opacity: 1 !important;
+    }
+
+    /* 상단 바 */
+    .topbar-wrap {
+      flex: 0 0 auto;
+      padding-bottom: 6px;
+      transition: all 0.2s ease;
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 12px;
-      background: rgba(25, 25, 28, 0.78);
-      backdrop-filter: blur(12px);
+      padding: 6px 10px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
       border-radius: 12px;
-      color: #f1f3f4;
+      color: var(--topbar-text);
       font-size: 12px;
       -webkit-app-region: drag;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .topbar-title {
-      font-weight: 600;
-      letter-spacing: 0.3px;
+    body.locked .topbar {
+      -webkit-app-region: no-drag;
+    }
+
+    /* 상단 바 자동 숨김 */
+    body.autohide-topbar .topbar-wrap {
+      padding-bottom: 2px;
+    }
+    body.autohide-topbar .topbar {
+      opacity: 0.08;
+      max-height: 10px;
+      padding: 0 10px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    body.autohide-topbar .topbar-wrap:hover .topbar,
+    body.autohide-topbar.settings-open .topbar {
+      opacity: 1;
+      max-height: 40px;
+      padding: 6px 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     .topbar-actions {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       -webkit-app-region: no-drag;
     }
 
-    .btn {
-      background: rgba(255, 255, 255, 0.14);
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.13);
       border: none;
       color: #fff;
       height: 22px;
@@ -61,81 +166,218 @@
       padding: 0 6px;
       border-radius: 6px;
       cursor: pointer;
+      font-family: inherit;
       font-size: 11px;
-      display: flex;
+      font-weight: 600;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: background 0.15s;
     }
 
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.28);
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
     }
 
-    .btn.primary {
-      background: #4285f4;
+    .icon-btn.active {
+      background: var(--accent);
     }
 
-    .btn.primary:hover {
-      background: #5a95f5;
-    }
-
-    .btn.active {
-      background: #34a853;
-    }
-
-    .card {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      transition: flex 0.2s ease, opacity 0.2s ease;
-    }
-
-    body.ghost-mode .card {
-      opacity: 0.72;
-    }
-
-    body.ghost-mode .card:hover {
-      opacity: 0.98;
-    }
-
-    .card.collapsed {
-      flex: 0 0 auto;
-    }
-
-    .card.collapsed webview {
+    .icon-btn.hidden {
       display: none;
     }
 
+    /* 카드 영역 */
+    .cards-stack {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--card-border);
+      position: relative;
+    }
+
+    .card.hidden {
+      display: none !important;
+    }
+
+    .card.collapsed {
+      flex: 0 0 auto !important;
+    }
+
+    .card.collapsed .card-body,
+    .card.collapsed .subbar {
+      display: none;
+    }
+
+    /* 경계선 리사이저 */
+    .resizer {
+      flex: 0 0 8px;
+      cursor: row-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .resizer::after {
+      content: '';
+      width: 34px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(128, 128, 128, 0.28);
+      transition: background 0.15s, width 0.15s;
+    }
+
+    .resizer:hover::after,
+    .resizer.dragging::after {
+      background: var(--accent);
+      width: 56px;
+    }
+
+    .resizer.hidden {
+      display: none;
+    }
+
+    /* 카드 헤더 */
     .card-header {
+      flex: 0 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 12px;
-      background: rgba(245, 247, 250, 0.96);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+      color: var(--header-text);
       font-size: 12px;
-      font-weight: 600;
-      color: #3c4043;
-      cursor: pointer;
     }
 
-    .card-header .dot {
-      display: inline-block;
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .dot-cal { background: #4285f4; }
+    .dot-task { background: #34a853; }
+    .dot-keep { background: #fbbc04; }
+
+    .card-tools {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: nowrap;
     }
 
-    .dot-cal { background: #4285F4; }
-    .dot-task { background: #34A853; }
-    .dot-keep { background: #FBBC04; }
+    .mini-btn {
+      background: var(--chip-bg);
+      border: none;
+      color: var(--header-text);
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      background: var(--chip-hover);
+    }
+
+    .mini-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Keep 라벨 필터 바 */
+    .subbar {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subbar::-webkit-scrollbar { display: none; }
+    .subbar.open {
+      display: flex;
+    }
+
+    .label-chip {
+      background: var(--chip-bg);
+      color: var(--header-text);
+      border: none;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .label-chip.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .label-chip .del-x {
+      opacity: 0.65;
+      font-size: 10px;
+    }
+    .label-chip .del-x:hover {
+      opacity: 1;
+    }
+
+    .label-input {
+      width: 78px;
+      height: 20px;
+      border: 1px solid rgba(128, 128, 128, 0.3);
+      border-radius: 999px;
+      padding: 0 7px;
+      font-size: 11px;
+      font-family: inherit;
+      background: transparent;
+      color: var(--header-text);
+      outline: none;
+    }
+
+    .card-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+    }
 
     webview {
       flex: 1;
@@ -143,105 +385,827 @@
       height: 100%;
       border: none;
     }
+
+    /* 다크모드 시 구글 웹뷰 스마트 반전 (Keep은 자체 어두운 배경/반전 호환) */
+    body[data-theme="dark"] webview {
+      filter: invert(0.9) hue-rotate(180deg);
+    }
+
+    /* 설정 패널 (오버레이) */
+    .settings-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 14px;
+    }
+    .settings-backdrop.open {
+      display: flex;
+    }
+
+    .settings-panel {
+      width: 100%;
+      max-height: 92%;
+      overflow-y: auto;
+      background: var(--card-bg);
+      color: var(--header-text);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .setting-group {
+      margin-bottom: 12px;
+    }
+
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--header-text);
+    }
+
+    .setting-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      background: transparent;
+      color: var(--header-text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-swatch.active {
+      border-color: var(--header-text);
+      transform: scale(1.1);
+    }
+
+    select.setting-select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 128, 128, 0.3);
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .toggle-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+    }
+
+    .toggle-line input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .settings-footer {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(128, 128, 128, 0.16);
+    }
+
+    .full-btn {
+      flex: 1;
+      padding: 7px;
+      border-radius: 8px;
+      border: none;
+      background: var(--chip-bg);
+      color: var(--header-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .full-btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="topbar-title">Google Widget</div>
-      <div class="topbar-actions">
-        <button class="btn primary" title="구글 계정 한 번에 로그인" onclick="openLogin()">로그인</button>
-        <button class="btn" id="btn-auto" title="윈도우 시작 시 자동 실행" onclick="toggleAutoStart()">자동실행</button>
-        <button class="btn" id="btn-ghost" title="반투명 모드 전환" onclick="toggleGhost()">투명</button>
-        <button class="btn" title="전체 새로고침" onclick="reloadAll()">↻</button>
-        <button class="btn" title="트레이로 숨기기" onclick="hideWidget()">—</button>
-        <button class="btn" title="완전 종료" onclick="quitWidget()">✕</button>
+  <div class="widget-root">
+    <!-- 상단 바 -->
+    <div class="topbar-wrap">
+      <div class="topbar">
+        <div class="topbar-left">
+          <span class="brand-dot"></span>
+          <span>Google Widget</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn active" id="btn-login" title="구글 로그인" onclick="openLogin()">로그인</button>
+          <button class="icon-btn" id="btn-lock" title="위젯 위치 잠금" onclick="toggleLock()">🔓</button>
+          <button class="icon-btn" title="전체 새로고침" onclick="reloadAll()">↻</button>
+          <button class="icon-btn" title="위젯 설정" onclick="toggleSettings(true)">⚙️</button>
+          <button class="icon-btn" title="트레이로 숨기기" onclick="hideWidget()">—</button>
+          <button class="icon-btn" title="완전 종료" onclick="quitWidget()">✕</button>
+        </div>
       </div>
     </div>
 
-    <div class="card" id="card-cal">
-      <div class="card-header" onclick="toggleCard('card-cal')">
-        <div><span class="dot dot-cal"></span>Calendar</div>
-        <span>▾</span>
+    <!-- 위젯 카드 스택 -->
+    <div class="cards-stack" id="cards-stack">
+      <!-- 1. 캘린더 -->
+      <div class="card" id="card-cal" data-key="cal">
+        <div class="card-header">
+          <div class="card-title" onclick="toggleCollapse('cal')">
+            <span class="dot dot-cal"></span>
+            <span>Calendar</span>
+          </div>
+          <div class="card-tools">
+            <button class="mini-btn" data-calview="agenda" onclick="setCalView('agenda')">목록</button>
+            <button class="mini-btn" data-calview="day" onclick="setCalView('day')">일</button>
+            <button class="mini-btn" data-calview="week" onclick="setCalView('week')">주</button>
+            <button class="mini-btn" data-calview="month" onclick="setCalView('month')">월</button>
+            <button class="mini-btn" data-calview="year" onclick="setCalView('year')">년</button>
+            <button class="mini-btn" id="btn-cal-menu" title="캘린더 목록 선택 열기/닫기" onclick="toggleCalSidebar()">☰</button>
+            <button class="mini-btn" title="새 일정 추가" onclick="addCalEvent()">+</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <webview id="wv-cal" partition="persist:google"></webview>
+        </div>
       </div>
-      <webview
-        id="wv-cal"
-        src="https://calendar.google.com/calendar/u/0/r/agenda"
-        data-home="https://calendar.google.com/calendar/u/0/r/agenda"
-        partition="persist:google"
-       
-      ></webview>
-    </div>
 
-    <div class="card" id="card-task">
-      <div class="card-header" onclick="toggleCard('card-task')">
-        <div><span class="dot dot-task"></span>Tasks</div>
-        <span>▾</span>
-      </div>
-      <webview
-        id="wv-task"
-        src="https://tasks.google.com/"
-        data-home="https://tasks.google.com/"
-        partition="persist:google"
-     
-      ></webview>
-    </div>
+      <div class="resizer" id="resizer-1" data-prev="cal" data-next="task"></div>
 
-    <div class="card" id="card-keep">
-      <div class="card-header" onclick="toggleCard('card-keep')">
-        <div><span class="dot dot-keep"></span>Keep</div>
-        <span>▾</span>
+      <!-- 2. 태스크 -->
+      <div class="card" id="card-task" data-key="task">
+        <div class="card-header">
+          <div class="card-title" onclick="toggleCollapse('task')">
+            <span class="dot dot-task"></span>
+            <span>Tasks</span>
+          </div>
+          <div class="card-tools">
+            <button class="mini-btn" id="btn-task-star" title="별표 표시된 할 일만 보기" onclick="toggleTaskStarred()">★ 별표</button>
+            <button class="mini-btn" id="btn-task-menu" title="할 일 목록 전환" onclick="toggleTaskSidebar()">☰</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <webview id="wv-task" src="https://tasks.google.com/" partition="persist:google"></webview>
+        </div>
       </div>
-      <webview
-        id="wv-keep"
-        src="https://keep.google.com/"
-        data-home="https://keep.google.com/"
-        partition="persist:google"
-    
-      ></webview>
+
+      <div class="resizer" id="resizer-2" data-prev="task" data-next="keep"></div>
+
+      <!-- 3. 킵 -->
+      <div class="card" id="card-keep" data-key="keep">
+        <div class="card-header">
+          <div class="card-title" onclick="toggleCollapse('keep')">
+            <span class="dot dot-keep"></span>
+            <span>Keep</span>
+          </div>
+          <div class="card-tools">
+            <button class="mini-btn" id="btn-keep-pin" title="고정된 메모만 보기" onclick="toggleKeepPinned()">📌 고정</button>
+            <button class="mini-btn" id="btn-keep-labels" title="라벨 필터 바 열기" onclick="toggleLabelBar()">🏷️ 라벨</button>
+            <button class="mini-btn" id="btn-keep-menu" title="킵 사이드바 열기/닫기" onclick="toggleKeepSidebar()">☰</button>
+            <button class="mini-btn" id="btn-keep-add" title="새 메모 작성" onclick="toggleKeepComposer()">+</button>
+          </div>
+        </div>
+        <div class="subbar" id="keep-label-bar">
+          <button class="label-chip active" data-label="" onclick="selectKeepLabel('')">전체</button>
+          <div id="custom-label-chips" style="display:flex; gap:4px;"></div>
+          <input class="label-input" id="new-label-input" placeholder="+ 라벨명" onkeydown="if(event.key==='Enter') addCustomLabel()" />
+        </div>
+        <div class="card-body">
+          <webview id="wv-keep" src="https://keep.google.com/" partition="persist:google"></webview>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 설정 패널 -->
+  <div class="settings-backdrop" id="settings-modal" onclick="if(event.target===this) toggleSettings(false)">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <span>위젯 설정</span>
+        <button class="mini-btn" onclick="toggleSettings(false)">닫기</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">표시할 위젯 카드</div>
+        <div class="toggle-line">
+          <span>Calendar (일정)</span>
+          <input type="checkbox" id="chk-cal" onchange="updateVisibleCards()" />
+        </div>
+        <div class="toggle-line">
+          <span>Tasks (할 일)</span>
+          <input type="checkbox" id="chk-task" onchange="updateVisibleCards()" />
+        </div>
+        <div class="toggle-line">
+          <span>Keep (메모)</span>
+          <input type="checkbox" id="chk-keep" onchange="updateVisibleCards()" />
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">테마</div>
+        <div class="setting-row">
+          <button class="seg-btn" data-theme-btn="light" onclick="setTheme('light')">라이트</button>
+          <button class="seg-btn" data-theme-btn="dark" onclick="setTheme('dark')">다크</button>
+          <button class="seg-btn" data-theme-btn="glass" onclick="setTheme('glass')">글래스</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">포인트 컬러</div>
+        <div class="setting-row" id="accent-swatches">
+          <button class="color-swatch" style="background:#4285f4" data-color="#4285f4" onclick="setAccent('#4285f4')"></button>
+          <button class="color-swatch" style="background:#10b981" data-color="#10b981" onclick="setAccent('#10b981')"></button>
+          <button class="color-swatch" style="background:#8b5cf6" data-color="#8b5cf6" onclick="setAccent('#8b5cf6')"></button>
+          <button class="color-swatch" style="background:#f97316" data-color="#f97316" onclick="setAccent('#f97316')"></button>
+          <button class="color-swatch" style="background:#ec4899" data-color="#ec4899" onclick="setAccent('#ec4899')"></button>
+          <button class="color-swatch" style="background:#334155" data-color="#334155" onclick="setAccent('#334155')"></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">폰트</div>
+        <select class="setting-select" id="select-font" onchange="setFont(this.value)">
+          <option value="Freesentation">프리젠테이션 (Freesentation)</option>
+          <option value="Pretendard Variable">프리텐다드 (Pretendard)</option>
+          <option value="SUIT Variable">수트 (SUIT)</option>
+          <option value="Noto Sans KR">본고딕 (Noto Sans KR)</option>
+          <option value="Malgun Gothic">맑은 고딕 (Windows 기본)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>투명도</span>
+          <span id="val-opacity">96%</span>
+        </div>
+        <input type="range" id="range-opacity" min="30" max="100" oninput="setOpacity(this.value)" />
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>화면 배율 (글자 크기)</span>
+          <span id="val-zoom">85%</span>
+        </div>
+        <input type="range" id="range-zoom" min="70" max="110" step="5" oninput="setZoom(this.value)" />
+      </div>
+
+      <div class="setting-group">
+        <div class="toggle-line">
+          <span>마우스 올리면 선명하게</span>
+          <input type="checkbox" id="chk-hover-solid" onchange="toggleOption('hoverSolid', this.checked)" />
+        </div>
+        <div class="toggle-line">
+          <span>상단 바 자동 숨김</span>
+          <input type="checkbox" id="chk-autohide" onchange="toggleOption('autoHideTopbar', this.checked)" />
+        </div>
+        <div class="toggle-line">
+          <span>윈도우 시작 시 자동 실행</span>
+          <input type="checkbox" id="chk-autostart" onchange="toggleAutoStart(this.checked)" />
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button class="full-btn" onclick="openLogin()">구글 로그인 / 전환</button>
+        <button class="full-btn" onclick="resetRatios()">높이 비율 초기화</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const webviews = document.querySelectorAll('webview');
     const api = window.widgetAPI;
+    const STORAGE_KEY = 'google_widget_settings_v2';
 
-    webviews.forEach((wv) => {
-      wv.addEventListener('dom-ready', () => {
-        wv.setZoomFactor(0.85);
-        wv.insertCSS(`
-          ::-webkit-scrollbar { width: 5px; height: 5px; }
-          ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
-        `);
+    const DEFAULT_STATE = {
+      theme: 'light',
+      accent: '#4285f4',
+      font: 'Freesentation',
+      opacity: 96,
+      zoom: 85,
+      hoverSolid: true,
+      autoHideTopbar: false,
+      locked: false,
+      calView: 'month',
+      visible: { cal: true, task: true, keep: true },
+      collapsed: { cal: false, task: false, keep: false },
+      ratios: { cal: 1.15, task: 1, keep: 1 },
+      keepLabels: [],
+      activeKeepLabel: '',
+      keepPinnedOnly: false
+    };
+
+    let state = loadState();
+    let calSidebarOpen = false;
+    let taskSidebarOpen = false;
+    let taskStarredOnly = false;
+    let keepSidebarOpen = false;
+    let keepComposerOpen = false;
+
+    const wvCal = document.getElementById('wv-cal');
+    const wvTask = document.getElementById('wv-task');
+    const wvKeep = document.getElementById('wv-keep');
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return {
+          ...DEFAULT_STATE,
+          ...saved,
+          visible: { ...DEFAULT_STATE.visible, ...(saved.visible || {}) },
+          collapsed: { ...DEFAULT_STATE.collapsed, ...(saved.collapsed || {}) },
+          ratios: { ...DEFAULT_STATE.ratios, ...(saved.ratios || {}) }
+        };
+      } catch (_) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // ─── UI 및 설정 적용 ───
+    function applyAllStyles() {
+      document.body.dataset.theme = state.theme;
+      document.documentElement.style.setProperty('--accent', state.accent);
+      document.documentElement.style.setProperty(
+        '--font-family',
+        `'${state.font}', 'Malgun Gothic', 'Segoe UI', sans-serif`
+      );
+      document.documentElement.style.setProperty('--widget-opacity', state.opacity / 100);
+
+      document.body.classList.toggle('hover-solid', state.hoverSolid);
+      document.body.classList.toggle('autohide-topbar', state.autoHideTopbar);
+      document.body.classList.toggle('locked', state.locked);
+
+      document.getElementById('btn-lock').textContent = state.locked ? '🔒' : '🔓';
+      document.getElementById('btn-lock').classList.toggle('active', state.locked);
+
+      // 설정 UI 동기화
+      document.getElementById('chk-cal').checked = state.visible.cal;
+      document.getElementById('chk-task').checked = state.visible.task;
+      document.getElementById('chk-keep').checked = state.visible.keep;
+      document.getElementById('select-font').value = state.font;
+      document.getElementById('range-opacity').value = state.opacity;
+      document.getElementById('val-opacity').textContent = `${state.opacity}%`;
+      document.getElementById('range-zoom').value = state.zoom;
+      document.getElementById('val-zoom').textContent = `${state.zoom}%`;
+      document.getElementById('chk-hover-solid').checked = state.hoverSolid;
+      document.getElementById('chk-autohide').checked = state.autoHideTopbar;
+
+      document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.themeBtn === state.theme);
+      });
+      document.querySelectorAll('.color-swatch').forEach((s) => {
+        s.classList.toggle('active', s.dataset.color === state.accent);
+      });
+      document.querySelectorAll('[data-calview]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.calview === state.calView);
+      });
+
+      applyLayout();
+      renderKeepLabels();
+    }
+
+    function applyLayout() {
+      ['cal', 'task', 'keep'].forEach((key) => {
+        const card = document.getElementById(`card-${key}`);
+        card.classList.toggle('hidden', !state.visible[key]);
+        card.classList.toggle('collapsed', !!state.collapsed[key]);
+        card.style.flex = `${state.ratios[key]} 1 0px`;
+      });
+
+      // 리사이저 표시 여부 정리
+      const r1 = document.getElementById('resizer-1');
+      const r2 = document.getElementById('resizer-2');
+      r1.classList.toggle('hidden', !(state.visible.cal && (state.visible.task || state.visible.keep)));
+      r2.classList.toggle('hidden', !(state.visible.task && state.visible.keep));
+    }
+
+    // ─── 웹뷰 CSS 주입 (군더더기 숨김 + 폰트 통일) ───
+    function getCommonWebviewCSS() {
+      return `
+        *, body, input, textarea, button {
+          font-family: '${state.font}', '프리젠테이션', 'Malgun Gothic', 'Segoe UI', sans-serif !important;
+        }
+        ::-webkit-scrollbar { width: 5px !important; height: 5px !important; }
+        ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3) !important; border-radius: 4px !important; }
+      `;
+    }
+
+    function applyCalCSS() {
+      if (!wvCal.getURL().includes('calendar.google.com')) return;
+      const hideSidebar = !calSidebarOpen;
+      wvCal.setZoomFactor(state.zoom / 100);
+      wvCal.insertCSS(`
+        ${getCommonWebviewCSS()}
+        /* 우측 구글 앱 사이드 패널 숨김 */
+        div[role="complementary"][aria-label*="부가"],
+        .Kk7lMc-DWWcKd-OomVLb-haAclf,
+        .brC-aT5-aOt-Jw { display: none !important; }
+        /* 상단 로고·검색·프로필 숨김 (날짜 이동 버튼만 남김) */
+        header[role="banner"] a[aria-label*="Calendar"],
+        header[role="banner"] a[aria-label*="캘린더"],
+        header[role="banner"] button[aria-label*="검색"],
+        header[role="banner"] button[aria-label*="Search"],
+        header[role="banner"] button[aria-label*="지원"],
+        header[role="banner"] button[aria-label*="설정"],
+        header[role="banner"] a[aria-label*="Google 앱"],
+        header[role="banner"] a[aria-label*="Google 계정"],
+        header[role="banner"] [data-ogsr-up] { display: none !important; }
+        header[role="banner"] { min-height: 40px !important; }
+        /* 왼쪽 캘린더 목록 사이드바 토글 */
+        ${hideSidebar ? `
+          div[role="complementary"],
+          div[data-drawer-target],
+          .hEtGGf-BIzmGd { display: none !important; }
+        ` : ''}
+      `);
+    }
+
+    function applyTaskCSS() {
+      if (!wvTask.getURL().includes('tasks.google.com')) return;
+      const hideSidebar = !taskSidebarOpen;
+      wvTask.setZoomFactor(state.zoom / 100);
+      wvTask.insertCSS(`
+        ${getCommonWebviewCSS()}
+        header[role="banner"] { display: none !important; }
+        ${hideSidebar ? `
+          nav, [role="navigation"], aside { display: none !important; }
+        ` : ''}
+      `);
+    }
+
+    function applyKeepCSS() {
+      if (!wvKeep.getURL().includes('keep.google.com')) return;
+      const hideSidebar = !keepSidebarOpen;
+      const hideComposer = !keepComposerOpen;
+      wvKeep.setZoomFactor(state.zoom / 100);
+      wvKeep.insertCSS(`
+        ${getCommonWebviewCSS()}
+        header[role="banner"] { display: none !important; }
+        ${hideSidebar ? `
+          div[role="navigation"], .PvRhvb-bN97Pc { display: none !important; }
+          .notes-container, .h1U9Be-YPqjbf { margin-left: 0 !important; padding-left: 8px !important; }
+        ` : ''}
+        ${hideComposer ? `
+          .IZ65Hb-n0tgWb.r4nke-YPqjbf,
+          .h1U9Be-xhiy4 { display: none !important; }
+        ` : ''}
+      `);
+
+      // 고정된 메모만 보기 필터 적용
+      wvKeep.executeJavaScript(`
+        (function() {
+          const pinnedOnly = ${state.keepPinnedOnly ? 'true' : 'false'};
+          const headings = Array.from(document.querySelectorAll('div, span')).filter(el => {
+            const t = (el.textContent || '').trim();
+            return el.children.length === 0 && (t === '기타' || t === 'OTHERS' || t === 'Others');
+          });
+          headings.forEach(h => {
+            const section = h.parentElement;
+            if (section) {
+              section.style.display = pinnedOnly ? 'none' : '';
+              if (section.nextElementSibling) {
+                section.nextElementSibling.style.display = pinnedOnly ? 'none' : '';
+              }
+            }
+          });
+        })();
+      `).catch(() => {});
+    }
+
+    // ─── 로그인 상태 자동 감지 ───
+    function checkLoginStatus() {
+      const urls = [wvCal.getURL(), wvTask.getURL(), wvKeep.getURL()];
+      const loggedIn = urls.some(
+        (u) =>
+          (u.includes('calendar.google.com/calendar') ||
+            u.includes('tasks.google.com') ||
+            u.includes('keep.google.com')) &&
+          !u.includes('workspace.google.com') &&
+          !u.includes('accounts.google.com')
+      );
+      document.getElementById('btn-login').classList.toggle('hidden', loggedIn);
+    }
+
+    // ─── 캘린더 제어 ───
+    function getCalUrl(view) {
+      return `https://calendar.google.com/calendar/u/0/r/${view}`;
+    }
+
+    function setCalView(view) {
+      state.calView = view;
+      saveState();
+      document.querySelectorAll('[data-calview]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.calview === view);
+      });
+      wvCal.loadURL(getCalUrl(view));
+    }
+
+    function toggleCalSidebar() {
+      calSidebarOpen = !calSidebarOpen;
+      document.getElementById('btn-cal-menu').classList.toggle('active', calSidebarOpen);
+      wvCal.reload();
+    }
+
+    function addCalEvent() {
+      wvCal.loadURL('https://calendar.google.com/calendar/u/0/r/eventedit');
+    }
+
+    // ─── 태스크 제어 ───
+    function toggleTaskSidebar() {
+      taskSidebarOpen = !taskSidebarOpen;
+      document.getElementById('btn-task-menu').classList.toggle('active', taskSidebarOpen);
+      wvTask.reload();
+    }
+
+    function toggleTaskStarred() {
+      taskStarredOnly = !taskStarredOnly;
+      document.getElementById('btn-task-star').classList.toggle('active', taskStarredOnly);
+      wvTask.executeJavaScript(`
+        (function() {
+          const target = ${taskStarredOnly ? '["별표", "Starred"]' : '["모든 할 일", "All tasks"]'};
+          const items = Array.from(document.querySelectorAll('[role="treeitem"], [role="button"], div, span'));
+          const btn = items.find(el => {
+            const text = (el.textContent || '').trim();
+            return target.some(k => text === k);
+          });
+          if (btn) btn.click();
+        })();
+      `).catch(() => {});
+    }
+
+    // ─── 킵 제어 ───
+    function toggleKeepSidebar() {
+      keepSidebarOpen = !keepSidebarOpen;
+      document.getElementById('btn-keep-menu').classList.toggle('active', keepSidebarOpen);
+      wvKeep.reload();
+    }
+
+    function toggleKeepComposer() {
+      keepComposerOpen = !keepComposerOpen;
+      document.getElementById('btn-keep-add').classList.toggle('active', keepComposerOpen);
+      if (keepComposerOpen) {
+        wvKeep.reload();
+      } else {
+        applyKeepCSS();
+      }
+    }
+
+    function toggleKeepPinned() {
+      state.keepPinnedOnly = !state.keepPinnedOnly;
+      saveState();
+      document.getElementById('btn-keep-pin').classList.toggle('active', state.keepPinnedOnly);
+      applyKeepCSS();
+    }
+
+    function toggleLabelBar() {
+      const bar = document.getElementById('keep-label-bar');
+      const open = bar.classList.toggle('open');
+      document.getElementById('btn-keep-labels').classList.toggle('active', open);
+    }
+
+    function renderKeepLabels() {
+      document.getElementById('btn-keep-pin').classList.toggle('active', state.keepPinnedOnly);
+      const allBtn = document.querySelector('#keep-label-bar [data-label=""]');
+      if (allBtn) allBtn.classList.toggle('active', state.activeKeepLabel === '');
+
+      const wrap = document.getElementById('custom-label-chips');
+      wrap.innerHTML = '';
+      state.keepLabels.forEach((label) => {
+        const btn = document.createElement('button');
+        btn.className = 'label-chip' + (state.activeKeepLabel === label ? ' active' : '');
+        btn.innerHTML = `<span>${label}</span><span class="del-x" title="삭제">×</span>`;
+        btn.onclick = (e) => {
+          if (e.target.classList.contains('del-x')) {
+            removeCustomLabel(label);
+          } else {
+            selectKeepLabel(label);
+          }
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function addCustomLabel() {
+      const input = document.getElementById('new-label-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.keepLabels.includes(val)) {
+        state.keepLabels.push(val);
+        saveState();
+      }
+      input.value = '';
+      selectKeepLabel(val);
+    }
+
+    function removeCustomLabel(label) {
+      state.keepLabels = state.keepLabels.filter((l) => l !== label);
+      if (state.activeKeepLabel === label) state.activeKeepLabel = '';
+      saveState();
+      renderKeepLabels();
+    }
+
+    function selectKeepLabel(label) {
+      state.activeKeepLabel = label;
+      saveState();
+      renderKeepLabels();
+      const targetUrl = label
+        ? `https://keep.google.com/u/0/#label/${encodeURIComponent(label)}`
+        : 'https://keep.google.com/u/0/#home';
+      wvKeep.loadURL(targetUrl);
+    }
+
+    // ─── 경계선 드래그 리사이즈 ───
+    document.querySelectorAll('.resizer').forEach((resizer) => {
+      resizer.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        const stack = document.getElementById('cards-stack');
+        const visibleCards = ['cal', 'task', 'keep'].filter(
+          (k) => state.visible[k] && !state.collapsed[k]
+        );
+        if (visibleCards.length < 2) return;
+
+        const prevKey = resizer.dataset.prev;
+        const nextKey = resizer.dataset.next;
+        const cardA = document.getElementById(`card-${prevKey}`);
+        const cardB = document.getElementById(`card-${nextKey}`);
+        if (!cardA || !cardB || cardA.classList.contains('hidden') || cardB.classList.contains('hidden')) return;
+
+        resizer.classList.add('dragging');
+        const startY = e.clientY;
+        const startH_A = cardA.getBoundingClientRect().height;
+        const startH_B = cardB.getBoundingClientRect().height;
+        const totalRatio = state.ratios[prevKey] + state.ratios[nextKey];
+        const totalHeight = startH_A + startH_B;
+
+        // 드래그 중 webview가 마우스 이벤트를 가로채지 못하게 차단
+        document.querySelectorAll('webview').forEach((w) => (w.style.pointerEvents = 'none'));
+
+        const onMove = (ev) => {
+          const delta = ev.clientY - startY;
+          const newH_A = Math.max(80, Math.min(totalHeight - 80, startH_A + delta));
+          const ratioA = (newH_A / totalHeight) * totalRatio;
+          const ratioB = totalRatio - ratioA;
+          state.ratios[prevKey] = Number(ratioA.toFixed(3));
+          state.ratios[nextKey] = Number(ratioB.toFixed(3));
+          cardA.style.flex = `${state.ratios[prevKey]} 1 0px`;
+          cardB.style.flex = `${state.ratios[nextKey]} 1 0px`;
+        };
+
+        const onUp = () => {
+          resizer.classList.remove('dragging');
+          document.querySelectorAll('webview').forEach((w) => (w.style.pointerEvents = ''));
+          saveState();
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
       });
     });
 
-    function loadAllHome() {
-      webviews.forEach((wv) => wv.loadURL(wv.dataset.home));
+    // ─── 설정 제어 함수들 ───
+    function toggleSettings(open) {
+      document.getElementById('settings-modal').classList.toggle('open', open);
+      document.body.classList.toggle('settings-open', open);
     }
 
-    function reloadAll() {
-      webviews.forEach((wv) => {
-        const url = wv.getURL();
-        if (url.includes('workspace.google.com') || url.includes('accounts.google.com')) {
-          wv.loadURL(wv.dataset.home);
-        } else {
-          wv.reload();
-        }
+    function updateVisibleCards() {
+      const cal = document.getElementById('chk-cal').checked;
+      const task = document.getElementById('chk-task').checked;
+      const keep = document.getElementById('chk-keep').checked;
+      if (!cal && !task && !keep) {
+        document.getElementById('chk-cal').checked = true;
+        state.visible = { cal: true, task: false, keep: false };
+      } else {
+        state.visible = { cal, task, keep };
+      }
+      saveState();
+      applyLayout();
+    }
+
+    function toggleCollapse(key) {
+      state.collapsed[key] = !state.collapsed[key];
+      saveState();
+      applyLayout();
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      saveState();
+      applyAllStyles();
+    }
+
+    function setAccent(color) {
+      state.accent = color;
+      saveState();
+      applyAllStyles();
+    }
+
+    function setFont(font) {
+      state.font = font;
+      saveState();
+      applyAllStyles();
+      applyCalCSS();
+      applyTaskCSS();
+      applyKeepCSS();
+    }
+
+    function setOpacity(val) {
+      state.opacity = Number(val);
+      saveState();
+      document.documentElement.style.setProperty('--widget-opacity', state.opacity / 100);
+      document.getElementById('val-opacity').textContent = `${state.opacity}%`;
+    }
+
+    function setZoom(val) {
+      state.zoom = Number(val);
+      saveState();
+      document.getElementById('val-zoom').textContent = `${state.zoom}%`;
+      [wvCal, wvTask, wvKeep].forEach((wv) => {
+        try { wv.setZoomFactor(state.zoom / 100); } catch (_) {}
       });
     }
 
+    function toggleOption(key, checked) {
+      state[key] = checked;
+      saveState();
+      applyAllStyles();
+    }
+
+    function toggleLock() {
+      state.locked = !state.locked;
+      saveState();
+      applyAllStyles();
+    }
+
+    function resetRatios() {
+      state.ratios = { ...DEFAULT_STATE.ratios };
+      saveState();
+      applyLayout();
+    }
+
+    function reloadAll() {
+      wvCal.loadURL(getCalUrl(state.calView));
+      wvTask.reload();
+      wvKeep.reload();
+    }
+
     function openLogin() {
+      toggleSettings(false);
       if (api) api.openLogin();
-    }
-
-    function toggleCard(id) {
-      document.getElementById(id).classList.toggle('collapsed');
-    }
-
-    function toggleGhost() {
-      document.body.classList.toggle('ghost-mode');
-      document.getElementById('btn-ghost').classList.toggle('active');
     }
 
     function hideWidget() {
@@ -252,17 +1216,42 @@
       if (api) api.quit();
     }
 
-    async function toggleAutoStart() {
+    async function toggleAutoStart(checked) {
       if (!api) return;
-      const enabled = await api.toggleAutoStart();
-      document.getElementById('btn-auto').classList.toggle('active', enabled);
+      const current = await api.getAutoStart();
+      if (current !== checked) {
+        const next = await api.toggleAutoStart();
+        document.getElementById('chk-autostart').checked = next;
+      }
+    }
+
+    // ─── 웹뷰 이벤트 연결 및 초기화 ───
+    wvCal.addEventListener('dom-ready', () => { applyCalCSS(); checkLoginStatus(); });
+    wvCal.addEventListener('did-navigate', () => { setTimeout(applyCalCSS, 300); checkLoginStatus(); });
+
+    wvTask.addEventListener('dom-ready', () => { applyTaskCSS(); checkLoginStatus(); });
+    wvTask.addEventListener('did-navigate', () => { setTimeout(applyTaskCSS, 300); checkLoginStatus(); });
+
+    wvKeep.addEventListener('dom-ready', () => { applyKeepCSS(); checkLoginStatus(); });
+    wvKeep.addEventListener('did-navigate-in-page', () => { setTimeout(applyKeepCSS, 300); });
+    wvKeep.addEventListener('did-navigate', () => { setTimeout(applyKeepCSS, 300); checkLoginStatus(); });
+
+    // 초기 로드
+    applyAllStyles();
+    wvCal.src = getCalUrl(state.calView);
+    if (state.activeKeepLabel) {
+      wvKeep.src = `https://keep.google.com/u/0/#label/${encodeURIComponent(state.activeKeepLabel)}`;
     }
 
     if (api) {
-      api.onLoginDone(() => loadAllHome());
+      api.onLoginDone(() => {
+        wvCal.loadURL(getCalUrl(state.calView));
+        wvTask.loadURL('https://tasks.google.com/');
+        wvKeep.loadURL('https://keep.google.com/');
+      });
       (async () => {
         const enabled = await api.getAutoStart();
-        document.getElementById('btn-auto').classList.toggle('active', enabled);
+        document.getElementById('chk-autostart').checked = enabled;
       })();
     }
   </script>
