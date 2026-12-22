@@ -11,58 +11,100 @@
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/Freesentation-4Regular.woff2') format('woff2');
       font-weight: 400;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'Freesentation';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/Freesentation-6SemiBold.woff2') format('woff2');
       font-weight: 600;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'Freesentation';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/Freesentation-7Bold.woff2') format('woff2');
       font-weight: 700;
       font-style: normal;
+      font-display: swap;
     }
     @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
     @import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css');
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap');
 
     :root {
-      --accent: #4285f4;
-      --font-family: 'Freesentation', 'Malgun Gothic', sans-serif;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --font-family: 'Freesentation', 'Malgun Gothic', 'Segoe UI', sans-serif;
       --widget-opacity: 0.96;
-      --card-bg: rgba(255, 255, 255, 0.95);
-      --card-border: rgba(255, 255, 255, 0.65);
-      --header-bg: rgba(246, 248, 251, 0.96);
-      --header-text: #202124;
-      --sub-text: #5f6368;
-      --topbar-bg: rgba(28, 30, 34, 0.84);
-      --topbar-text: #f1f3f4;
-      --chip-bg: rgba(0, 0, 0, 0.06);
-      --chip-hover: rgba(0, 0, 0, 0.12);
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      --ui-scale: 1;
+
+      /* 글래스 테마 (기본 - 승인 시안 스타일) */
+      --shell-bg: rgba(226, 234, 244, 0.62);
+      --shell-border: rgba(255, 255, 255, 0.72);
+      --topbar-bg: rgba(74, 83, 96, 0.86);
+      --topbar-text: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --text-muted: #94a3b8;
+      --pill-bg: rgba(15, 23, 42, 0.06);
+      --pill-hover: rgba(15, 23, 42, 0.11);
+      --divider: rgba(15, 23, 42, 0.07);
+      --resizer-pill: rgba(255, 255, 255, 0.82);
+      --modal-bg: rgba(255, 255, 255, 0.94);
+
+      /* Keep 메모 파스텔 글래스 틴트 */
+      --memo-default: rgba(255, 255, 255, 0.74);
+      --memo-cream: rgba(254, 246, 228, 0.84);
+      --memo-mint: rgba(226, 246, 234, 0.84);
+      --memo-sky: rgba(226, 240, 254, 0.84);
+      --memo-peach: rgba(254, 235, 224, 0.84);
+      --memo-lavender: rgba(241, 234, 254, 0.84);
+      --memo-rose: rgba(254, 231, 238, 0.84);
+      --memo-gray: rgba(236, 240, 245, 0.84);
+      --memo-border: rgba(255, 255, 255, 0.85);
+    }
+
+    body[data-theme="light"] {
+      --shell-bg: rgba(241, 245, 249, 0.94);
+      --shell-border: rgba(226, 232, 240, 0.95);
+      --topbar-bg: rgba(51, 65, 85, 0.96);
+      --topbar-text: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.97);
+      --card-border: rgba(226, 232, 240, 0.9);
+      --card-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --resizer-pill: rgba(255, 255, 255, 0.96);
+      --modal-bg: #ffffff;
     }
 
     body[data-theme="dark"] {
-      --card-bg: rgba(30, 31, 34, 0.95);
+      --shell-bg: rgba(20, 24, 32, 0.78);
+      --shell-border: rgba(255, 255, 255, 0.14);
+      --topbar-bg: rgba(15, 18, 25, 0.92);
+      --topbar-text: #f1f5f9;
+      --card-bg: rgba(31, 37, 48, 0.84);
       --card-border: rgba(255, 255, 255, 0.1);
-      --header-bg: rgba(38, 40, 44, 0.98);
-      --header-text: #e8eaed;
-      --sub-text: #9aa0a6;
-      --topbar-bg: rgba(18, 19, 22, 0.92);
-      --chip-bg: rgba(255, 255, 255, 0.1);
-      --chip-hover: rgba(255, 255, 255, 0.2);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
-    }
+      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-hover: rgba(255, 255, 255, 0.16);
+      --divider: rgba(255, 255, 255, 0.08);
+      --resizer-pill: rgba(45, 53, 68, 0.9);
+      --modal-bg: rgba(28, 33, 44, 0.96);
 
-    body[data-theme="glass"] {
-      --card-bg: rgba(255, 255, 255, 0.72);
-      --card-border: rgba(255, 255, 255, 0.55);
-      --header-bg: rgba(255, 255, 255, 0.58);
-      --header-text: #1f2328;
-      --topbar-bg: rgba(24, 26, 30, 0.62);
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      --memo-default: rgba(45, 52, 66, 0.78);
+      --memo-cream: rgba(92, 76, 48, 0.56);
+      --memo-mint: rgba(38, 78, 60, 0.56);
+      --memo-sky: rgba(38, 68, 98, 0.56);
+      --memo-peach: rgba(96, 58, 46, 0.56);
+      --memo-lavender: rgba(68, 52, 96, 0.56);
+      --memo-rose: rgba(94, 48, 66, 0.56);
+      --memo-gray: rgba(56, 63, 76, 0.72);
+      --memo-border: rgba(255, 255, 255, 0.11);
     }
 
     * {
@@ -76,115 +118,160 @@
       height: 100%;
       background: transparent;
       font-family: var(--font-family);
+      color: var(--text-main);
       overflow: hidden;
       user-select: none;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .widget-root {
+    /* 브라우저 미리보기 모드 (Electron 외부에서 GitHub Pages로 열었을 때) */
+    body.browser-preview {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 232, 206, 0.7), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(165, 206, 232, 0.7), transparent 50%),
+        linear-gradient(155deg, #dce6f2 0%, #c8d9e8 48%, #a6bfd1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    body.browser-preview .widget-frame {
+      width: 410px;
+      height: min(860px, 94vh);
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.22);
+    }
+
+    /* 위젯 외곽 프레임 */
+    .widget-frame {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      height: 100%;
-      padding: 4px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--shell-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--shell-border);
       opacity: var(--widget-opacity);
       transition: opacity 0.2s ease;
     }
 
-    body.hover-solid .widget-root:hover {
+    body.hover-solid .widget-frame:hover {
       opacity: 1 !important;
     }
 
     /* 상단 바 */
     .topbar-wrap {
       flex: 0 0 auto;
-      padding-bottom: 6px;
       transition: all 0.2s ease;
     }
 
     .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 6px 10px;
+      justify-content: space-between;
+      padding: 9px 13px;
       background: var(--topbar-bg);
-      backdrop-filter: blur(14px);
-      border-radius: 12px;
       color: var(--topbar-text);
-      font-size: 12px;
       -webkit-app-region: drag;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     body.locked .topbar {
       -webkit-app-region: no-drag;
     }
 
-    /* 상단 바 자동 숨김 */
-    body.autohide-topbar .topbar-wrap {
-      padding-bottom: 2px;
-    }
     body.autohide-topbar .topbar {
-      opacity: 0.08;
-      max-height: 10px;
-      padding: 0 10px;
+      opacity: 0.06;
+      max-height: 8px;
+      padding: 0 13px;
       overflow: hidden;
       transition: all 0.2s ease;
     }
+
     body.autohide-topbar .topbar-wrap:hover .topbar,
-    body.autohide-topbar.settings-open .topbar {
+    body.autohide-topbar.modal-open .topbar {
       opacity: 1;
-      max-height: 40px;
-      padding: 6px 10px;
+      max-height: 44px;
+      padding: 9px 13px;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      font-size: calc(13.5px * var(--ui-scale));
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: -0.01em;
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
     .topbar-actions {
       display: flex;
-      gap: 4px;
+      align-items: center;
+      gap: 3px;
       -webkit-app-region: no-drag;
     }
 
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.13);
+    .top-btn {
+      height: 24px;
+      min-width: 24px;
+      padding: 0 5px;
       border: none;
-      color: #fff;
-      height: 22px;
-      min-width: 22px;
-      padding: 0 6px;
-      border-radius: 6px;
+      border-radius: 7px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
       cursor: pointer;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
     }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
+    .top-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
     }
-
-    .icon-btn.active {
+    .top-btn.active {
       background: var(--accent);
+      color: #ffffff;
     }
-
-    .icon-btn.hidden {
+    .top-btn.login-pill {
+      padding: 0 9px;
+      background: var(--accent);
+      color: #ffffff;
+      margin-right: 4px;
+    }
+    .top-btn.login-pill:hover {
+      filter: brightness(1.08);
+    }
+    .top-btn.hidden {
       display: none;
+    }
+    .top-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .spinning svg {
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     /* 카드 영역 */
@@ -193,18 +280,21 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
+      padding: 10px;
+      overflow: hidden;
     }
 
     .card {
-      min-height: 36px;
+      min-height: 40px;
       display: flex;
       flex-direction: column;
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
+      border-radius: 15px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
       position: relative;
     }
 
@@ -215,61 +305,85 @@
     .card.collapsed {
       flex: 0 0 auto !important;
     }
-
     .card.collapsed .card-body,
     .card.collapsed .subbar {
-      display: none;
+      display: none !important;
     }
 
-    /* 경계선 리사이저 */
+    /* 알약 모양 경계선 드래그 리사이저 (시안 스타일) */
     .resizer {
-      flex: 0 0 8px;
+      flex: 0 0 14px;
       cursor: row-resize;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      z-index: 3;
     }
-
-    .resizer::after {
-      content: '';
-      width: 34px;
-      height: 3px;
-      border-radius: 2px;
-      background: rgba(128, 128, 128, 0.28);
-      transition: background 0.15s, width 0.15s;
-    }
-
-    .resizer:hover::after,
-    .resizer.dragging::after {
-      background: var(--accent);
-      width: 56px;
-    }
-
     .resizer.hidden {
       display: none;
+    }
+    .resizer-handle {
+      width: 34px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--resizer-pill);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .resizer-handle span {
+      width: 12px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transition: background 0.15s;
+    }
+    .resizer:hover .resizer-handle,
+    .resizer.dragging .resizer-handle {
+      transform: scale(1.08);
+      border-color: var(--accent);
+    }
+    .resizer:hover .resizer-handle span,
+    .resizer.dragging .resizer-handle span {
+      background: var(--accent);
     }
 
     /* 카드 헤더 */
     .card-header {
       flex: 0 0 auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      padding: 6px 10px;
-      background: var(--header-bg);
-      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
-      color: var(--header-text);
-      font-size: 12px;
+      padding: 10px 12px 7px;
     }
 
     .card-title {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      font-size: calc(13.5px * var(--ui-scale));
       font-weight: 700;
+      color: var(--text-main);
       cursor: pointer;
       white-space: nowrap;
+    }
+    .card-subtitle {
+      font-size: calc(10.5px * var(--ui-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--pill-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+      max-width: 82px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .dot {
@@ -278,253 +392,934 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .dot-cal { background: #4285f4; }
-    .dot-task { background: #34a853; }
-    .dot-keep { background: #fbbc04; }
+    .dot-cal { background: #3b82f6; }
+    .dot-task { background: #22c55e; }
+    .dot-keep { background: #f59e0b; }
 
     .card-tools {
       display: flex;
       align-items: center;
-      gap: 3px;
-      flex-wrap: nowrap;
+      gap: 4px;
     }
 
-    .mini-btn {
-      background: var(--chip-bg);
+    /* 캘린더 세그먼트 탭 */
+    .seg-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pill-bg);
+      padding: 2px;
+      border-radius: 999px;
+      gap: 1px;
+    }
+    .seg-tab {
       border: none;
-      color: var(--header-text);
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 5px;
-      cursor: pointer;
+      background: transparent;
+      color: var(--text-sub);
       font-family: inherit;
-      font-size: 11px;
+      font-size: calc(10.5px * var(--ui-scale));
       font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .seg-tab:hover {
+      color: var(--text-main);
+    }
+    .seg-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+    }
+
+    .tool-icon-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.12s;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tool-icon-btn:hover {
+      background: var(--pill-bg);
+      color: var(--text-main);
+    }
+    .tool-icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tool-icon-btn.star-active {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+    }
+    .tool-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tool-icon-btn.star-active svg {
+      fill: #f59e0b;
+      stroke: #f59e0b;
+    }
+
+    /* 카드 본문 & 스크롤바 */
+    .card-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 2px 12px 10px;
+    }
+    .card-body::-webkit-scrollbar,
+    .modal-card::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .card-body::-webkit-scrollbar-thumb,
+    .modal-card::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.38);
+      border-radius: 999px;
+    }
+
+    /* ─── 1. 캘린더 스타일 ─── */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .cal-nav-title {
+      font-size: calc(14px * var(--ui-scale));
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+    .cal-nav-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .cal-nav-btn:hover {
+      background: var(--pill-bg);
+      color: var(--text-main);
+    }
+    .cal-today-btn {
+      position: absolute;
+      right: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(10px * var(--ui-scale));
+      font-weight: 600;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    .cal-today-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text-main);
+    }
+
+    /* 월간 달력 */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: calc(11px * var(--ui-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .cal-weekdays span:first-child { color: #e05252; }
+    .cal-weekdays span:last-child { color: #3b82f6; }
+
+    .cal-month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .cal-cell {
+      min-height: 42px;
+      border-radius: 9px;
+      padding: 2px 2px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: background 0.12s;
+      overflow: hidden;
+    }
+    .cal-cell:hover {
+      background: var(--pill-bg);
+    }
+    .cal-cell.other-month {
+      opacity: 0.34;
+    }
+    .cal-day-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(12px * var(--ui-scale));
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1;
+    }
+    .cal-cell.sun .cal-day-num { color: #e05252; }
+    .cal-cell.sat .cal-day-num { color: #3b82f6; }
+    .cal-cell.today .cal-day-num {
+      background: var(--accent);
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    }
+
+    .cal-ev-chip {
+      width: 100%;
+      font-size: calc(9px * var(--ui-scale));
+      font-weight: 600;
+      padding: 1px 3px;
+      border-radius: 4px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .cal-ev-dots {
+      display: flex;
+      gap: 2px;
+      margin-top: 1px;
+    }
+    .cal-ev-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
     }
 
-    .mini-btn:hover {
-      background: var(--chip-hover);
+    /* 목록 / 일 / 주 뷰 */
+    .cal-list-group {
+      margin-bottom: 8px;
+    }
+    .cal-list-date {
+      font-size: calc(11px * var(--ui-scale));
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-list-date.is-today {
+      color: var(--accent);
+    }
+    .cal-event-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: var(--pill-bg);
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .cal-event-row:hover {
+      background: var(--pill-hover);
+    }
+    .cal-event-bar {
+      width: 3px;
+      height: 22px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .cal-event-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cal-event-title {
+      font-size: calc(12px * var(--ui-scale));
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-event-time {
+      font-size: calc(10.5px * var(--ui-scale));
+      color: var(--text-sub);
     }
 
-    .mini-btn.active {
+    /* 주간 뷰 */
+    .cal-week-row {
+      display: flex;
+      gap: 8px;
+      padding: 5px 4px;
+      border-bottom: 1px solid var(--divider);
+      align-items: flex-start;
+    }
+    .cal-week-row:last-child { border-bottom: none; }
+    .cal-week-day {
+      width: 42px;
+      flex-shrink: 0;
+      text-align: center;
+      padding-top: 2px;
+    }
+    .cal-week-dow {
+      font-size: calc(10px * var(--ui-scale));
+      color: var(--text-sub);
+    }
+    .cal-week-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(12px * var(--ui-scale));
+      font-weight: 700;
+    }
+    .cal-week-day.today .cal-week-num {
       background: var(--accent);
       color: #fff;
     }
+    .cal-week-events {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
 
-    /* Keep 라벨 필터 바 */
-    .subbar {
-      display: none;
+    /* 년간 뷰 */
+    .cal-year-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mini-month {
+      background: var(--pill-bg);
+      border-radius: 10px;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .mini-month:hover {
+      background: var(--pill-hover);
+      transform: translateY(-1px);
+    }
+    .mini-month-title {
+      font-size: calc(11px * var(--ui-scale));
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .mini-month-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      font-size: 8px;
+      text-align: center;
+      color: var(--text-sub);
+    }
+    .mini-month-days .is-today {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+
+    /* ─── 2. 태스크 스타일 ─── */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .task-item {
+      display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px 8px;
-      background: var(--header-bg);
-      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+      gap: 9px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      transition: background 0.12s;
+    }
+    .task-item:hover {
+      background: var(--pill-bg);
+    }
+    .task-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1.6px solid var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      color: transparent;
+    }
+    .task-check:hover {
+      border-color: var(--accent);
+    }
+    .task-item.completed .task-check {
+      background: var(--text-muted);
+      border-color: var(--text-muted);
+      color: #ffffff;
+    }
+    .task-check svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .task-title {
+      flex: 1;
+      min-width: 0;
+      font-size: calc(12.5px * var(--ui-scale));
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .task-item.completed .task-title {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .due-badge {
+      font-size: calc(10px * var(--ui-scale));
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .due-today {
+      background: rgba(59, 130, 246, 0.15);
+      color: #2563eb;
+    }
+    body[data-theme="dark"] .due-today {
+      background: rgba(59, 130, 246, 0.28);
+      color: #93c5fd;
+    }
+    .due-overdue {
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+    }
+    body[data-theme="dark"] .due-overdue {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+    .due-future {
+      background: var(--pill-bg);
+      color: var(--text-sub);
+    }
+
+    .task-star {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-muted);
+      opacity: 0.35;
+      padding: 2px;
+      display: inline-flex;
+      transition: opacity 0.15s, color 0.15s;
+    }
+    .task-item:hover .task-star { opacity: 0.75; }
+    .task-star.starred {
+      opacity: 1;
+      color: #f59e0b;
+    }
+    .task-star svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .task-star.starred svg {
+      fill: #f59e0b;
+    }
+    .task-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      opacity: 0;
+      padding: 0 3px;
+      transition: opacity 0.12s, color 0.12s;
+    }
+    .task-item:hover .task-del { opacity: 0.75; }
+    .task-del:hover { color: #ef4444; opacity: 1 !important; }
+
+    /* 인라인 빠른 할 일 추가 */
+    .task-quick-add {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 4px 2px;
+      margin-top: 2px;
+    }
+    .task-quick-circle {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--text-muted);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+    .task-quick-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: calc(12px * var(--ui-scale));
+      outline: none;
+    }
+    .task-quick-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* ─── 3. 킵 스타일 ─── */
+    .subbar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 12px 8px;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .subbar::-webkit-scrollbar { display: none; }
-    .subbar.open {
-      display: flex;
-    }
+    .subbar.closed { display: none; }
 
     .label-chip {
-      background: var(--chip-bg);
-      color: var(--header-text);
-      border: none;
+      border: 1px solid var(--divider);
+      background: var(--pill-bg);
+      color: var(--text-sub);
       border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 11px;
+      padding: 3px 10px;
       font-family: inherit;
+      font-size: calc(11px * var(--ui-scale));
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: all 0.15s;
+    }
+    .label-chip:hover {
+      background: var(--pill-hover);
+      color: var(--text-main);
     }
     .label-chip.active {
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
+      border-color: var(--accent);
     }
     .label-chip .del-x {
-      opacity: 0.65;
-      font-size: 10px;
-    }
-    .label-chip .del-x:hover {
-      opacity: 1;
-    }
-
-    .label-input {
-      width: 78px;
-      height: 20px;
-      border: 1px solid rgba(128, 128, 128, 0.3);
-      border-radius: 999px;
-      padding: 0 7px;
       font-size: 11px;
+      opacity: 0.7;
+    }
+    .label-input {
+      width: 68px;
+      height: 22px;
+      border: 1px dashed var(--divider);
+      border-radius: 999px;
+      padding: 0 8px;
+      font-size: 10.5px;
       font-family: inherit;
       background: transparent;
-      color: var(--header-text);
+      color: var(--text-main);
       outline: none;
     }
+    .label-input:focus {
+      border-color: var(--accent);
+      width: 88px;
+    }
 
-    .card-body {
-      flex: 1;
-      min-height: 0;
-      position: relative;
+    .keep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+    .memo-card {
+      border-radius: 12px;
+      padding: 9px 10px;
+      border: 1px solid var(--memo-border);
+      background: var(--memo-default);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s;
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .memo-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.09);
+    }
+    .memo-card[data-color="cream"] { background: var(--memo-cream); }
+    .memo-card[data-color="mint"] { background: var(--memo-mint); }
+    .memo-card[data-color="sky"] { background: var(--memo-sky); }
+    .memo-card[data-color="peach"] { background: var(--memo-peach); }
+    .memo-card[data-color="lavender"] { background: var(--memo-lavender); }
+    .memo-card[data-color="rose"] { background: var(--memo-rose); }
+    .memo-card[data-color="gray"] { background: var(--memo-gray); }
+
+    .memo-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .memo-title {
+      font-size: calc(12px * var(--ui-scale));
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .memo-pin {
+      width: 12px;
+      height: 12px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .memo-body {
+      font-size: calc(11px * var(--ui-scale));
+      color: var(--text-sub);
+      line-height: 1.45;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .memo-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .memo-chk-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: calc(11px * var(--ui-scale));
+      color: var(--text-sub);
+      line-height: 1.3;
+    }
+    .memo-chk-box {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1.4px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 8px;
+    }
+    .memo-chk-row.checked .memo-chk-box {
+      background: var(--text-sub);
+      border-color: var(--text-sub);
+      color: #fff;
+    }
+    .memo-chk-row.checked span:last-child {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+    .memo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .memo-tag {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--text-sub);
     }
 
-    webview {
-      flex: 1;
-      width: 100%;
+    /* 빈 상태 / 연결 안내 */
+    .empty-box {
       height: 100%;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 12px;
+      color: var(--text-sub);
+      font-size: calc(12px * var(--ui-scale));
+    }
+    .cta-btn {
       border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: calc(11.5px * var(--ui-scale));
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+      transition: filter 0.15s;
+    }
+    .cta-btn:hover { filter: brightness(1.07); }
+    .ghost-btn {
+      border: 1px solid var(--divider);
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: calc(11px * var(--ui-scale));
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { background: var(--pill-hover); }
+
+    /* 카드 내 팝오버 메뉴 (캘린더 목록 / 태스크 목록 전환) */
+    .inline-popover {
+      position: absolute;
+      top: 40px;
+      right: 10px;
+      width: 210px;
+      max-height: 210px;
+      overflow-y: auto;
+      background: var(--modal-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      padding: 8px;
+      z-index: 40;
+      display: none;
+    }
+    .inline-popover.open { display: block; }
+    .popover-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 2px 6px 6px;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 4px;
+    }
+    .popover-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 6px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .popover-item:hover { background: var(--pill-bg); }
+    .popover-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .popover-item input[type="checkbox"] {
+      accent-color: var(--accent);
     }
 
-    /* 다크모드 시 구글 웹뷰 스마트 반전 (Keep은 자체 어두운 배경/반전 호환) */
-    body[data-theme="dark"] webview {
-      filter: invert(0.9) hue-rotate(180deg);
-    }
-
-    /* 설정 패널 (오버레이) */
-    .settings-backdrop {
+    /* 모달 공통 (설정 / 일정 추가 / 일자 상세 / 할 일 추가 / 메모 보기) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 999;
+      z-index: 100;
       padding: 14px;
     }
-    .settings-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .settings-panel {
+    .modal-card {
       width: 100%;
-      max-height: 92%;
+      max-height: 90%;
       overflow-y: auto;
-      background: var(--card-bg);
-      color: var(--header-text);
+      background: var(--modal-bg);
+      color: var(--text-main);
       border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
       border: 1px solid var(--card-border);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.28);
+      padding: 15px;
       font-size: 12px;
     }
-
-    .settings-header {
+    .modal-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+      justify-content: space-between;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--divider);
       font-size: 14px;
       font-weight: 700;
     }
 
-    .setting-group {
-      margin-bottom: 12px;
-    }
-
-    .setting-label {
+    /* 폼 & 설정 UI */
+    .field-group { margin-bottom: 11px; }
+    .field-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--header-text);
+      font-size: 11.5px;
+      color: var(--text-main);
+      margin-bottom: 5px;
     }
-
-    .setting-row {
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--divider);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--accent);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg-row {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
     }
-
     .seg-btn {
       flex: 1;
       padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(128, 128, 128, 0.25);
-      background: transparent;
-      color: var(--header-text);
+      border-radius: 9px;
+      border: 1px solid var(--divider);
+      background: var(--pill-bg);
+      color: var(--text-main);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
     }
     .seg-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--accent);
     }
-
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .color-swatch {
       width: 24px;
       height: 24px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
+      transition: transform 0.12s;
     }
     .color-swatch.active {
-      border-color: var(--header-text);
-      transform: scale(1.1);
+      border-color: var(--text-main);
+      transform: scale(1.12);
     }
-
-    select.setting-select {
-      width: 100%;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(128, 128, 128, 0.3);
-      background: var(--header-bg);
-      color: var(--header-text);
-      font-family: inherit;
-      font-size: 12px;
-    }
-
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
     }
-
     .toggle-line {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       padding: 5px 0;
     }
-
     .toggle-line input[type="checkbox"] {
       width: 15px;
       height: 15px;
       accent-color: var(--accent);
       cursor: pointer;
     }
-
-    .settings-footer {
+    .account-box {
+      background: var(--pill-bg);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .account-meta {
+      font-size: 11px;
+      color: var(--text-sub);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .modal-footer {
       display: flex;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid rgba(128, 128, 128, 0.16);
+      border-top: 1px solid var(--divider);
     }
-
     .full-btn {
       flex: 1;
-      padding: 7px;
-      border-radius: 8px;
+      padding: 8px;
+      border-radius: 9px;
       border: none;
-      background: var(--chip-bg);
-      color: var(--header-text);
+      background: var(--pill-bg);
+      color: var(--text-main);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -532,12 +1327,39 @@
     }
     .full-btn.primary {
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
+    }
+    .full-btn.danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body>
-  <div class="widget-root">
+<body data-theme="glass">
+  <div class="widget-frame">
     <!-- 상단 바 -->
     <div class="topbar-wrap">
       <div class="topbar">
@@ -546,19 +1368,29 @@
           <span>Google Widget</span>
         </div>
         <div class="topbar-actions">
-          <button class="icon-btn active" id="btn-login" title="구글 로그인" onclick="openLogin()">로그인</button>
-          <button class="icon-btn" id="btn-lock" title="위젯 위치 잠금" onclick="toggleLock()">🔓</button>
-          <button class="icon-btn" title="전체 새로고침" onclick="reloadAll()">↻</button>
-          <button class="icon-btn" title="위젯 설정" onclick="toggleSettings(true)">⚙️</button>
-          <button class="icon-btn" title="트레이로 숨기기" onclick="hideWidget()">—</button>
-          <button class="icon-btn" title="완전 종료" onclick="quitWidget()">✕</button>
+          <button class="top-btn login-pill hidden" id="btn-login" onclick="handleGoogleLogin()">Google 로그인</button>
+          <button class="top-btn" id="btn-lock" title="위젯 위치 잠금" onclick="toggleLock()">
+            <svg viewBox="0 0 24 24" id="icon-lock"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          </button>
+          <button class="top-btn" id="btn-refresh" title="전체 동기화" onclick="refreshAllData()">
+            <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          </button>
+          <button class="top-btn" title="위젯 설정" onclick="openModal('settings-modal')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button class="top-btn" title="트레이로 숨기기" onclick="hideWidget()">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="top-btn" title="완전 종료" onclick="quitWidget()">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- 위젯 카드 스택 -->
+    <!-- 카드 스택 -->
     <div class="cards-stack" id="cards-stack">
-      <!-- 1. 캘린더 -->
+      <!-- 1. Calendar -->
       <div class="card" id="card-cal" data-key="cal">
         <div class="card-header">
           <div class="card-title" onclick="toggleCollapse('cal')">
@@ -566,42 +1398,70 @@
             <span>Calendar</span>
           </div>
           <div class="card-tools">
-            <button class="mini-btn" data-calview="agenda" onclick="setCalView('agenda')">목록</button>
-            <button class="mini-btn" data-calview="day" onclick="setCalView('day')">일</button>
-            <button class="mini-btn" data-calview="week" onclick="setCalView('week')">주</button>
-            <button class="mini-btn" data-calview="month" onclick="setCalView('month')">월</button>
-            <button class="mini-btn" data-calview="year" onclick="setCalView('year')">년</button>
-            <button class="mini-btn" id="btn-cal-menu" title="캘린더 목록 선택 열기/닫기" onclick="toggleCalSidebar()">☰</button>
-            <button class="mini-btn" title="새 일정 추가" onclick="addCalEvent()">+</button>
+            <div class="seg-tabs">
+              <button class="seg-tab" data-calview="agenda" onclick="setCalView('agenda')">목록</button>
+              <button class="seg-tab" data-calview="day" onclick="setCalView('day')">일</button>
+              <button class="seg-tab" data-calview="week" onclick="setCalView('week')">주</button>
+              <button class="seg-tab" data-calview="month" onclick="setCalView('month')">월</button>
+              <button class="seg-tab" data-calview="year" onclick="setCalView('year')">년</button>
+            </div>
+            <button class="tool-icon-btn" id="btn-cal-menu" title="캘린더 목록 선택" onclick="togglePopover('cal-popover', event)">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </button>
+            <button class="tool-icon-btn" title="새 일정 추가" onclick="openAddEventModal()">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
-        <div class="card-body">
-          <webview id="wv-cal" partition="persist:google"></webview>
+        <div class="inline-popover" id="cal-popover">
+          <div class="popover-title">표시할 캘린더</div>
+          <div id="cal-popover-list"></div>
         </div>
+        <div class="card-body" id="cal-body"></div>
       </div>
 
-      <div class="resizer" id="resizer-1" data-prev="cal" data-next="task"></div>
+      <div class="resizer" id="resizer-1" data-prev="cal" data-next="task">
+        <div class="resizer-handle"><span></span><span></span></div>
+      </div>
 
-      <!-- 2. 태스크 -->
+      <!-- 2. Tasks -->
       <div class="card" id="card-task" data-key="task">
         <div class="card-header">
           <div class="card-title" onclick="toggleCollapse('task')">
             <span class="dot dot-task"></span>
             <span>Tasks</span>
+            <span class="card-subtitle hidden" id="task-list-badge"></span>
           </div>
           <div class="card-tools">
-            <button class="mini-btn" id="btn-task-star" title="별표 표시된 할 일만 보기" onclick="toggleTaskStarred()">★ 별표</button>
-            <button class="mini-btn" id="btn-task-menu" title="할 일 목록 전환" onclick="toggleTaskSidebar()">☰</button>
+            <button class="tool-icon-btn" id="btn-task-star" title="별표 할 일만 보기" onclick="toggleTaskStarFilter()">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button class="tool-icon-btn" id="btn-task-menu" title="할 일 목록 전환" onclick="togglePopover('task-popover', event)">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </button>
+            <button class="tool-icon-btn" title="상세 할 일 추가" onclick="openAddTaskModal()">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
-        <div class="card-body">
-          <webview id="wv-task" src="https://tasks.google.com/" partition="persist:google"></webview>
+        <div class="inline-popover" id="task-popover">
+          <div class="popover-title">할 일 목록</div>
+          <div id="task-popover-list"></div>
+          <div style="border-top:1px solid var(--divider);margin-top:6px;padding-top:6px;">
+            <label class="popover-item">
+              <input type="checkbox" id="chk-show-completed" onchange="toggleShowCompleted(this.checked)" />
+              <span>완료된 항목 표시</span>
+            </label>
+          </div>
         </div>
+        <div class="card-body" id="task-body"></div>
       </div>
 
-      <div class="resizer" id="resizer-2" data-prev="task" data-next="keep"></div>
+      <div class="resizer" id="resizer-2" data-prev="task" data-next="keep">
+        <div class="resizer-handle"><span></span><span></span></div>
+      </div>
 
-      <!-- 3. 킵 -->
+      <!-- 3. Keep -->
       <div class="card" id="card-keep" data-key="keep">
         <div class="card-header">
           <div class="card-title" onclick="toggleCollapse('keep')">
@@ -609,61 +1469,71 @@
             <span>Keep</span>
           </div>
           <div class="card-tools">
-            <button class="mini-btn" id="btn-keep-pin" title="고정된 메모만 보기" onclick="toggleKeepPinned()">📌 고정</button>
-            <button class="mini-btn" id="btn-keep-labels" title="라벨 필터 바 열기" onclick="toggleLabelBar()">🏷️ 라벨</button>
-            <button class="mini-btn" id="btn-keep-menu" title="킵 사이드바 열기/닫기" onclick="toggleKeepSidebar()">☰</button>
-            <button class="mini-btn" id="btn-keep-add" title="새 메모 작성" onclick="toggleKeepComposer()">+</button>
+            <button class="tool-icon-btn" id="btn-keep-pin" title="고정된 메모만 보기" onclick="toggleKeepPinned()">
+              <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            </button>
+            <button class="tool-icon-btn active" id="btn-keep-labels" title="라벨 필터 바 열기/닫기" onclick="toggleKeepLabelBar()">
+              <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </button>
+            <button class="tool-icon-btn" title="Keep 동기화 / 열기" onclick="openKeepPopup()">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </button>
+            <button class="tool-icon-btn" title="새 메모 작성 (Keep)" onclick="openKeepPopup()">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
-        <div class="subbar" id="keep-label-bar">
-          <button class="label-chip active" data-label="" onclick="selectKeepLabel('')">전체</button>
-          <div id="custom-label-chips" style="display:flex; gap:4px;"></div>
-          <input class="label-input" id="new-label-input" placeholder="+ 라벨명" onkeydown="if(event.key==='Enter') addCustomLabel()" />
-        </div>
-        <div class="card-body">
-          <webview id="wv-keep" src="https://keep.google.com/" partition="persist:google"></webview>
-        </div>
+        <div class="subbar" id="keep-label-bar"></div>
+        <div class="card-body" id="keep-body"></div>
       </div>
     </div>
   </div>
 
-  <!-- 설정 패널 -->
-  <div class="settings-backdrop" id="settings-modal" onclick="if(event.target===this) toggleSettings(false)">
-    <div class="settings-panel">
-      <div class="settings-header">
+  <!-- 1) 설정 모달 -->
+  <div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeModal('settings-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
         <span>위젯 설정</span>
-        <button class="mini-btn" onclick="toggleSettings(false)">닫기</button>
+        <button class="ghost-btn" onclick="closeModal('settings-modal')">닫기</button>
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">표시할 위젯 카드</div>
-        <div class="toggle-line">
-          <span>Calendar (일정)</span>
-          <input type="checkbox" id="chk-cal" onchange="updateVisibleCards()" />
+      <div class="account-box">
+        <div class="account-row">
+          <div>
+            <div style="font-weight:700;font-size:12px;">Google 계정 (Calendar · Tasks)</div>
+            <div class="account-meta" id="settings-google-status">연결되지 않음</div>
+          </div>
+          <button class="cta-btn" id="settings-google-btn" onclick="handleGoogleAuthButton()">로그인</button>
         </div>
-        <div class="toggle-line">
-          <span>Tasks (할 일)</span>
-          <input type="checkbox" id="chk-task" onchange="updateVisibleCards()" />
-        </div>
-        <div class="toggle-line">
-          <span>Keep (메모)</span>
-          <input type="checkbox" id="chk-keep" onchange="updateVisibleCards()" />
+        <div class="account-row" style="border-top:1px solid var(--divider);padding-top:6px;">
+          <div>
+            <div style="font-weight:700;font-size:12px;">Google Keep 동기화</div>
+            <div class="account-meta" id="settings-keep-status">연결되지 않음</div>
+          </div>
+          <button class="ghost-btn" onclick="closeModal('settings-modal'); openKeepPopup();">Keep 열기</button>
         </div>
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">테마</div>
-        <div class="setting-row">
+      <div class="field-group">
+        <div class="field-label">표시할 위젯 카드</div>
+        <div class="toggle-line"><span>Calendar (일정)</span><input type="checkbox" id="chk-cal" onchange="updateVisibleCards()" /></div>
+        <div class="toggle-line"><span>Tasks (할 일)</span><input type="checkbox" id="chk-task" onchange="updateVisibleCards()" /></div>
+        <div class="toggle-line"><span>Keep (메모)</span><input type="checkbox" id="chk-keep" onchange="updateVisibleCards()" /></div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">테마</div>
+        <div class="seg-row">
+          <button class="seg-btn" data-theme-btn="glass" onclick="setTheme('glass')">글래스</button>
           <button class="seg-btn" data-theme-btn="light" onclick="setTheme('light')">라이트</button>
           <button class="seg-btn" data-theme-btn="dark" onclick="setTheme('dark')">다크</button>
-          <button class="seg-btn" data-theme-btn="glass" onclick="setTheme('glass')">글래스</button>
         </div>
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">포인트 컬러</div>
-        <div class="setting-row" id="accent-swatches">
-          <button class="color-swatch" style="background:#4285f4" data-color="#4285f4" onclick="setAccent('#4285f4')"></button>
+      <div class="field-group">
+        <div class="field-label">포인트 컬러</div>
+        <div class="swatch-row">
+          <button class="color-swatch" style="background:#3b82f6" data-color="#3b82f6" onclick="setAccent('#3b82f6')"></button>
           <button class="color-swatch" style="background:#10b981" data-color="#10b981" onclick="setAccent('#10b981')"></button>
           <button class="color-swatch" style="background:#8b5cf6" data-color="#8b5cf6" onclick="setAccent('#8b5cf6')"></button>
           <button class="color-swatch" style="background:#f97316" data-color="#f97316" onclick="setAccent('#f97316')"></button>
@@ -672,9 +1542,9 @@
         </div>
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">폰트</div>
-        <select class="setting-select" id="select-font" onchange="setFont(this.value)">
+      <div class="field-group">
+        <div class="field-label">폰트</div>
+        <select class="select-input" id="select-font" onchange="setFont(this.value)">
           <option value="Freesentation">프리젠테이션 (Freesentation)</option>
           <option value="Pretendard Variable">프리텐다드 (Pretendard)</option>
           <option value="SUIT Variable">수트 (SUIT)</option>
@@ -683,76 +1553,172 @@
         </select>
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">
-          <span>투명도</span>
-          <span id="val-opacity">96%</span>
-        </div>
-        <input type="range" id="range-opacity" min="30" max="100" oninput="setOpacity(this.value)" />
+      <div class="field-group">
+        <div class="field-label"><span>투명도</span><span id="val-opacity">96%</span></div>
+        <input type="range" id="range-opacity" min="35" max="100" oninput="setOpacity(this.value)" />
       </div>
 
-      <div class="setting-group">
-        <div class="setting-label">
-          <span>화면 배율 (글자 크기)</span>
-          <span id="val-zoom">85%</span>
-        </div>
-        <input type="range" id="range-zoom" min="70" max="110" step="5" oninput="setZoom(this.value)" />
+      <div class="field-group">
+        <div class="field-label"><span>글자 크기 배율</span><span id="val-scale">100%</span></div>
+        <input type="range" id="range-scale" min="85" max="120" step="5" oninput="setScale(this.value)" />
       </div>
 
-      <div class="setting-group">
-        <div class="toggle-line">
-          <span>마우스 올리면 선명하게</span>
-          <input type="checkbox" id="chk-hover-solid" onchange="toggleOption('hoverSolid', this.checked)" />
-        </div>
-        <div class="toggle-line">
-          <span>상단 바 자동 숨김</span>
-          <input type="checkbox" id="chk-autohide" onchange="toggleOption('autoHideTopbar', this.checked)" />
-        </div>
-        <div class="toggle-line">
-          <span>윈도우 시작 시 자동 실행</span>
-          <input type="checkbox" id="chk-autostart" onchange="toggleAutoStart(this.checked)" />
-        </div>
+      <div class="field-group">
+        <div class="toggle-line"><span>마우스 올리면 선명하게</span><input type="checkbox" id="chk-hover-solid" onchange="toggleOption('hoverSolid', this.checked)" /></div>
+        <div class="toggle-line"><span>상단 바 자동 숨김</span><input type="checkbox" id="chk-autohide" onchange="toggleOption('autoHideTopbar', this.checked)" /></div>
+        <div class="toggle-line"><span>윈도우 시작 시 자동 실행</span><input type="checkbox" id="chk-autostart" onchange="toggleAutoStart(this.checked)" /></div>
       </div>
 
-      <div class="settings-footer">
-        <button class="full-btn" onclick="openLogin()">구글 로그인 / 전환</button>
+      <div class="modal-footer">
         <button class="full-btn" onclick="resetRatios()">높이 비율 초기화</button>
+        <button class="full-btn primary" onclick="closeModal('settings-modal')">완료</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const api = window.widgetAPI;
-    const STORAGE_KEY = 'google_widget_settings_v2';
+  <!-- 2) 새 일정 추가 모달 -->
+  <div class="modal-backdrop" id="event-modal" onclick="if(event.target===this) closeModal('event-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>새 일정 추가</span>
+        <button class="ghost-btn" onclick="closeModal('event-modal')">취소</button>
+      </div>
+      <div class="field-group">
+        <div class="field-label">일정 제목</div>
+        <input type="text" class="text-input" id="ev-title" placeholder="예: 교과협의회, 연수" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">캘린더</div>
+        <select class="select-input" id="ev-calendar"></select>
+      </div>
+      <div class="field-group">
+        <div class="toggle-line">
+          <span>종일 일정</span>
+          <input type="checkbox" id="ev-allday" onchange="toggleEventAllDay(this.checked)" />
+        </div>
+      </div>
+      <div class="field-group row-2">
+        <div>
+          <div class="field-label">날짜</div>
+          <input type="date" class="text-input" id="ev-date" />
+        </div>
+        <div id="ev-time-wrap">
+          <div class="field-label">시작 ~ 종료</div>
+          <div style="display:flex;gap:4px;">
+            <input type="time" class="text-input" id="ev-start-time" value="10:00" style="padding:7px 4px;" />
+            <input type="time" class="text-input" id="ev-end-time" value="11:00" style="padding:7px 4px;" />
+          </div>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">메모 (선택)</div>
+        <textarea class="textarea-input" id="ev-desc" rows="2" placeholder="장소 또는 간단한 메모"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="full-btn" onclick="closeModal('event-modal')">취소</button>
+        <button class="full-btn primary" onclick="submitNewEvent()">일정 저장</button>
+      </div>
+    </div>
+  </div>
 
+  <!-- 3) 날짜별 일정 상세 모달 -->
+  <div class="modal-backdrop" id="day-modal" onclick="if(event.target===this) closeModal('day-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="day-modal-title">일정</span>
+        <button class="ghost-btn" onclick="closeModal('day-modal')">닫기</button>
+      </div>
+      <div id="day-modal-list"></div>
+      <div class="modal-footer">
+        <button class="full-btn primary" id="day-modal-add-btn">+ 이 날짜에 일정 추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) 할 일 추가 모달 -->
+  <div class="modal-backdrop" id="task-modal" onclick="if(event.target===this) closeModal('task-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>새 할 일 추가</span>
+        <button class="ghost-btn" onclick="closeModal('task-modal')">취소</button>
+      </div>
+      <div class="field-group">
+        <div class="field-label">할 일 내용</div>
+        <input type="text" class="text-input" id="task-title-input" placeholder="예: 수업 자료 정리" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">기한 (선택)</div>
+        <input type="date" class="text-input" id="task-due-input" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">세부 메모 (선택)</div>
+        <textarea class="textarea-input" id="task-notes-input" rows="2"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="full-btn" onclick="closeModal('task-modal')">취소</button>
+        <button class="full-btn primary" onclick="submitNewTask()">할 일 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5) Keep 메모 상세 보기 모달 -->
+  <div class="modal-backdrop" id="memo-modal" onclick="if(event.target===this) closeModal('memo-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="memo-modal-title">메모</span>
+        <button class="ghost-btn" onclick="closeModal('memo-modal')">닫기</button>
+      </div>
+      <div id="memo-modal-content" style="white-space:pre-line;line-height:1.6;font-size:12.5px;color:var(--text-main);user-select:text;"></div>
+      <div class="modal-footer">
+        <button class="full-btn" onclick="copyMemoText()">텍스트 복사</button>
+        <button class="full-btn primary" onclick="closeModal('memo-modal'); openKeepPopup();">Keep에서 편집</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const api = window.widgetAPI || null;
+    const isPreview = !api;
+    if (isPreview) document.body.classList.add('browser-preview');
+
+    const STORAGE_KEY = 'google_widget_glass_v3';
     const DEFAULT_STATE = {
-      theme: 'light',
-      accent: '#4285f4',
+      theme: 'glass',
+      accent: '#3b82f6',
       font: 'Freesentation',
       opacity: 96,
-      zoom: 85,
+      scale: 100,
       hoverSolid: true,
       autoHideTopbar: false,
       locked: false,
       calView: 'month',
       visible: { cal: true, task: true, keep: true },
       collapsed: { cal: false, task: false, keep: false },
-      ratios: { cal: 1.15, task: 1, keep: 1 },
-      keepLabels: [],
-      activeKeepLabel: '',
-      keepPinnedOnly: false
+      ratios: { cal: 1.45, task: 0.95, keep: 1.0 },
+      hiddenCalendarIds: [],
+      activeTaskListId: '@default',
+      showCompletedTasks: true,
+      starredTaskIds: [],
+      taskStarFilter: false,
+      keepLabelBarOpen: true,
+      keepPinnedOnly: false,
+      customKeepLabels: [],
+      activeKeepLabel: ''
     };
 
     let state = loadState();
-    let calSidebarOpen = false;
-    let taskSidebarOpen = false;
-    let taskStarredOnly = false;
-    let keepSidebarOpen = false;
-    let keepComposerOpen = false;
+    let auth = { loggedIn: false, user: null, hasConfig: true };
+    let currentDate = new Date();
 
-    const wvCal = document.getElementById('wv-cal');
-    const wvTask = document.getElementById('wv-task');
-    const wvKeep = document.getElementById('wv-keep');
+    // 데이터 캐시
+    let calendars = [];
+    let events = [];
+    let taskLists = [];
+    let tasks = [];
+    let keepData = { loggedIn: false, notes: [], labels: [], updatedAt: null };
+    let activeMemoForCopy = '';
 
     function loadState() {
       try {
@@ -773,7 +1739,47 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // ─── UI 및 설정 적용 ───
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // ─── 날짜 헬퍼 ───
+    const pad2 = (n) => String(n).padStart(2, '0');
+    function toDateKey(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function todayKey() { return toDateKey(new Date()); }
+    function parseEventDateKey(str) {
+      if (!str) return '';
+      if (str.length === 10) return str;
+      const d = new Date(str);
+      return isNaN(d) ? str.slice(0, 10) : toDateKey(d);
+    }
+    function formatEventTime(ev) {
+      if (ev.allDay) return '종일';
+      const d = new Date(ev.start);
+      if (isNaN(d)) return '';
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function escapeHtml(s = '') {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function hexToSoftBg(hex = '#3b82f6') {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      if (!m) return { bg: 'rgba(59,130,246,0.16)', fg: '#1d4ed8' };
+      const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+      const isDark = state.theme === 'dark';
+      return {
+        bg: `rgba(${r}, ${g}, ${b}, ${isDark ? 0.28 : 0.16})`,
+        fg: isDark ? '#f1f5f9' : `rgb(${Math.max(0, r - 45)}, ${Math.max(0, g - 45)}, ${Math.max(0, b - 45)})`
+      };
+    }
+
+    // ─── 스타일 & 레이아웃 적용 ───
     function applyAllStyles() {
       document.body.dataset.theme = state.theme;
       document.documentElement.style.setProperty('--accent', state.accent);
@@ -782,13 +1788,17 @@
         `'${state.font}', 'Malgun Gothic', 'Segoe UI', sans-serif`
       );
       document.documentElement.style.setProperty('--widget-opacity', state.opacity / 100);
+      document.documentElement.style.setProperty('--ui-scale', state.scale / 100);
 
       document.body.classList.toggle('hover-solid', state.hoverSolid);
       document.body.classList.toggle('autohide-topbar', state.autoHideTopbar);
       document.body.classList.toggle('locked', state.locked);
 
-      document.getElementById('btn-lock').textContent = state.locked ? '🔒' : '🔓';
-      document.getElementById('btn-lock').classList.toggle('active', state.locked);
+      const lockBtn = document.getElementById('btn-lock');
+      lockBtn.classList.toggle('active', state.locked);
+      document.getElementById('icon-lock').innerHTML = state.locked
+        ? '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+        : '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
 
       // 설정 UI 동기화
       document.getElementById('chk-cal').checked = state.visible.cal;
@@ -797,23 +1807,28 @@
       document.getElementById('select-font').value = state.font;
       document.getElementById('range-opacity').value = state.opacity;
       document.getElementById('val-opacity').textContent = `${state.opacity}%`;
-      document.getElementById('range-zoom').value = state.zoom;
-      document.getElementById('val-zoom').textContent = `${state.zoom}%`;
+      document.getElementById('range-scale').value = state.scale;
+      document.getElementById('val-scale').textContent = `${state.scale}%`;
       document.getElementById('chk-hover-solid').checked = state.hoverSolid;
       document.getElementById('chk-autohide').checked = state.autoHideTopbar;
+      document.getElementById('chk-show-completed').checked = state.showCompletedTasks;
 
-      document.querySelectorAll('[data-theme-btn]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.themeBtn === state.theme);
-      });
-      document.querySelectorAll('.color-swatch').forEach((s) => {
-        s.classList.toggle('active', s.dataset.color === state.accent);
-      });
-      document.querySelectorAll('[data-calview]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.calview === state.calView);
-      });
+      document.querySelectorAll('[data-theme-btn]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.themeBtn === state.theme)
+      );
+      document.querySelectorAll('.color-swatch').forEach((s) =>
+        s.classList.toggle('active', s.dataset.color === state.accent)
+      );
+      document.querySelectorAll('[data-calview]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.calview === state.calView)
+      );
+
+      document.getElementById('btn-task-star').classList.toggle('star-active', state.taskStarFilter);
+      document.getElementById('btn-keep-pin').classList.toggle('active', state.keepPinnedOnly);
+      document.getElementById('btn-keep-labels').classList.toggle('active', state.keepLabelBarOpen);
+      document.getElementById('keep-label-bar').classList.toggle('closed', !state.keepLabelBarOpen);
 
       applyLayout();
-      renderKeepLabels();
     }
 
     function applyLayout() {
@@ -823,259 +1838,931 @@
         card.classList.toggle('collapsed', !!state.collapsed[key]);
         card.style.flex = `${state.ratios[key]} 1 0px`;
       });
-
-      // 리사이저 표시 여부 정리
       const r1 = document.getElementById('resizer-1');
       const r2 = document.getElementById('resizer-2');
       r1.classList.toggle('hidden', !(state.visible.cal && (state.visible.task || state.visible.keep)));
       r2.classList.toggle('hidden', !(state.visible.task && state.visible.keep));
     }
 
-    // ─── 웹뷰 CSS 주입 (군더더기 숨김 + 폰트 통일) ───
-    function getCommonWebviewCSS() {
-      return `
-        *, body, input, textarea, button {
-          font-family: '${state.font}', '프리젠테이션', 'Malgun Gothic', 'Segoe UI', sans-serif !important;
+    // ─── 인증 상태 업데이트 ───
+    function updateAuthUI() {
+      const loginBtn = document.getElementById('btn-login');
+      loginBtn.classList.toggle('hidden', auth.loggedIn || isPreview);
+
+      const gStatus = document.getElementById('settings-google-status');
+      const gBtn = document.getElementById('settings-google-btn');
+      if (isPreview) {
+        gStatus.textContent = '브라우저 미리보기 모드 (샘플 데이터)';
+        gBtn.textContent = '미리보기';
+      } else if (auth.loggedIn) {
+        gStatus.textContent = auth.user?.email || '연결됨';
+        gBtn.textContent = '로그아웃';
+      } else {
+        gStatus.textContent = auth.hasConfig ? '연결되지 않음' : 'OAuth 키 설정 필요';
+        gBtn.textContent = '로그인';
+      }
+
+      const kStatus = document.getElementById('settings-keep-status');
+      if (isPreview) {
+        kStatus.textContent = '샘플 메모 표시 중';
+      } else if (keepData.loggedIn) {
+        kStatus.textContent = `연결됨 (메모 ${keepData.notes.length}개)`;
+      } else {
+        kStatus.textContent = '연결되지 않음 (Keep 열기에서 로그인)';
+      }
+    }
+
+    async function handleGoogleLogin() {
+      if (isPreview) return showToast('EXE 위젯에서 구글 로그인이 동작합니다.');
+      try {
+        showToast('브라우저에서 Google 로그인을 진행해 주세요.');
+        const res = await api.loginGoogle();
+        auth = { ...auth, loggedIn: true, user: res.user };
+        updateAuthUI();
+        await loadGoogleData();
+        showToast('Google 계정이 연결되었습니다.');
+      } catch (err) {
+        showToast(err.message || '로그인에 실패했습니다.');
+      }
+    }
+
+    async function handleGoogleAuthButton() {
+      if (isPreview) return;
+      if (auth.loggedIn) {
+        await api.logoutGoogle();
+        auth = { ...auth, loggedIn: false, user: null };
+        calendars = [];
+        events = [];
+        taskLists = [];
+        tasks = [];
+        updateAuthUI();
+        renderCalendar();
+        renderTasks();
+        showToast('로그아웃되었습니다.');
+      } else {
+        closeModal('settings-modal');
+        handleGoogleLogin();
+      }
+    }
+
+    // ─── 데이터 로드 (API + Keep + 미리보기 샘플) ───
+    function loadPreviewDemoData() {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      const mk = (offset, hour, min) => {
+        const dt = new Date(y, m, d + offset, hour, min);
+        return dt.toISOString();
+      };
+      const mkDay = (offset) => toDateKey(new Date(y, m, d + offset));
+
+      calendars = [
+        { id: 'primary', summary: '내 캘린더', color: '#3b82f6', primary: true },
+        { id: 'work', summary: '학교 · 연수', color: '#10b981', primary: false },
+        { id: 'deadlines', summary: '마감 일정', color: '#ef4444', primary: false }
+      ];
+      events = [
+        { id: 'e1', calendarId: 'primary', color: '#3b82f6', summary: '회의', allDay: false, start: mk(0, 10, 0), end: mk(0, 11, 0) },
+        { id: 'e2', calendarId: 'work', color: '#10b981', summary: '연수', allDay: false, start: mk(1, 14, 0), end: mk(1, 16, 0) },
+        { id: 'e3', calendarId: 'deadlines', color: '#ef4444', summary: '마감', allDay: true, start: mkDay(2), end: mkDay(3) },
+        { id: 'e4', calendarId: 'primary', color: '#3b82f6', summary: '교과 협의회', allDay: false, start: mk(4, 15, 30), end: mk(4, 16, 30) }
+      ];
+      taskLists = [{ id: '@default', title: '내 할 일' }, { id: 'school', title: '수업 준비' }];
+      tasks = [
+        { id: 't1', title: '수업 자료 정리', due: `${mkDay(0)}T00:00:00.000Z`, completed: false },
+        { id: 't2', title: '주간 일정 확인', due: `${mkDay(1)}T00:00:00.000Z`, completed: false },
+        { id: 't3', title: '메일 회신 완료', due: '', completed: true }
+      ];
+      if (!state.starredTaskIds.length) state.starredTaskIds = ['t1'];
+      keepData = {
+        loggedIn: true,
+        labels: ['업무', '아이디어', '체크'],
+        notes: [
+          { id: 'k1', title: '회의 메모', body: '디자인 시안 검토\n10:30 회의실', checklist: [], labels: ['업무'], pinned: true, color: 'cream' },
+          { id: 'k2', title: '장보기', body: '', checklist: [{ text: '커피 원두', checked: true }, { text: '우유', checked: false }], labels: ['체크'], pinned: false, color: 'mint' },
+          { id: 'k3', title: '수업 아이디어', body: '글래스모피즘 위젯 제작 공유\n동료 교사 피드백 정리', checklist: [], labels: ['아이디어'], pinned: false, color: 'sky' },
+          { id: 'k4', title: '체크사항', body: 'GitHub Secrets 키 등록 확인', checklist: [], labels: ['업무'], pinned: false, color: 'lavender' }
+        ]
+      };
+      renderCalendar();
+      renderTasks();
+      renderKeep();
+      updateAuthUI();
+    }
+
+    function getCalendarFetchRange() {
+      const y = currentDate.getFullYear(), m = currentDate.getMonth(), d = currentDate.getDate();
+      if (state.calView === 'year') {
+        return {
+          timeMin: new Date(y, 0, 1).toISOString(),
+          timeMax: new Date(y + 1, 0, 1).toISOString()
+        };
+      }
+      if (state.calView === 'agenda') {
+        return {
+          timeMin: new Date(y, m, d, 0, 0, 0).toISOString(),
+          timeMax: new Date(y, m, d + 45, 23, 59, 59).toISOString()
+        };
+      }
+      // 월/주/일은 전후 여유 있게 1달 범위로 로드
+      return {
+        timeMin: new Date(y, m - 1, 20).toISOString(),
+        timeMax: new Date(y, m + 2, 10).toISOString()
+      };
+    }
+
+    async function loadCalendarData() {
+      if (isPreview) return renderCalendar();
+      if (!auth.loggedIn) return renderCalendar();
+      try {
+        if (!calendars.length) {
+          calendars = await api.listCalendars();
+          renderCalendarPopover();
         }
-        ::-webkit-scrollbar { width: 5px !important; height: 5px !important; }
-        ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3) !important; border-radius: 4px !important; }
-      `;
+        const activeCals = calendars.filter((c) => !state.hiddenCalendarIds.includes(c.id));
+        const calIds = activeCals.length ? activeCals.map((c) => c.id) : ['primary'];
+        const colorMap = {};
+        calendars.forEach((c) => (colorMap[c.id] = c.color));
+        const { timeMin, timeMax } = getCalendarFetchRange();
+        events = await api.getEvents({ calendarIds: calIds, calendarColors: colorMap, timeMin, timeMax });
+      } catch (err) {
+        console.error(err);
+        if (err.message === 'AUTH_REQUIRED') {
+          auth.loggedIn = false;
+          updateAuthUI();
+        }
+      }
+      renderCalendar();
     }
 
-    function applyCalCSS() {
-      if (!wvCal.getURL().includes('calendar.google.com')) return;
-      const hideSidebar = !calSidebarOpen;
-      wvCal.setZoomFactor(state.zoom / 100);
-      wvCal.insertCSS(`
-        ${getCommonWebviewCSS()}
-        /* 우측 구글 앱 사이드 패널 숨김 */
-        div[role="complementary"][aria-label*="부가"],
-        .Kk7lMc-DWWcKd-OomVLb-haAclf,
-        .brC-aT5-aOt-Jw { display: none !important; }
-        /* 상단 로고·검색·프로필 숨김 (날짜 이동 버튼만 남김) */
-        header[role="banner"] a[aria-label*="Calendar"],
-        header[role="banner"] a[aria-label*="캘린더"],
-        header[role="banner"] button[aria-label*="검색"],
-        header[role="banner"] button[aria-label*="Search"],
-        header[role="banner"] button[aria-label*="지원"],
-        header[role="banner"] button[aria-label*="설정"],
-        header[role="banner"] a[aria-label*="Google 앱"],
-        header[role="banner"] a[aria-label*="Google 계정"],
-        header[role="banner"] [data-ogsr-up] { display: none !important; }
-        header[role="banner"] { min-height: 40px !important; }
-        /* 왼쪽 캘린더 목록 사이드바 토글 */
-        ${hideSidebar ? `
-          div[role="complementary"],
-          div[data-drawer-target],
-          .hEtGGf-BIzmGd { display: none !important; }
-        ` : ''}
-      `);
+    async function loadTasksData() {
+      if (isPreview) return renderTasks();
+      if (!auth.loggedIn) return renderTasks();
+      try {
+        if (!taskLists.length) {
+          taskLists = await api.listTaskLists();
+          if (state.activeTaskListId !== '@default' && !taskLists.some((l) => l.id === state.activeTaskListId)) {
+            state.activeTaskListId = taskLists[0]?.id || '@default';
+          }
+          renderTaskPopover();
+        }
+        tasks = await api.getTasks(state.activeTaskListId || '@default');
+      } catch (err) {
+        console.error(err);
+      }
+      renderTasks();
     }
 
-    function applyTaskCSS() {
-      if (!wvTask.getURL().includes('tasks.google.com')) return;
-      const hideSidebar = !taskSidebarOpen;
-      wvTask.setZoomFactor(state.zoom / 100);
-      wvTask.insertCSS(`
-        ${getCommonWebviewCSS()}
-        header[role="banner"] { display: none !important; }
-        ${hideSidebar ? `
-          nav, [role="navigation"], aside { display: none !important; }
-        ` : ''}
-      `);
+    async function loadGoogleData() {
+      await Promise.all([loadCalendarData(), loadTasksData()]);
     }
 
-    function applyKeepCSS() {
-      if (!wvKeep.getURL().includes('keep.google.com')) return;
-      const hideSidebar = !keepSidebarOpen;
-      const hideComposer = !keepComposerOpen;
-      wvKeep.setZoomFactor(state.zoom / 100);
-      wvKeep.insertCSS(`
-        ${getCommonWebviewCSS()}
-        header[role="banner"] { display: none !important; }
-        ${hideSidebar ? `
-          div[role="navigation"], .PvRhvb-bN97Pc { display: none !important; }
-          .notes-container, .h1U9Be-YPqjbf { margin-left: 0 !important; padding-left: 8px !important; }
-        ` : ''}
-        ${hideComposer ? `
-          .IZ65Hb-n0tgWb.r4nke-YPqjbf,
-          .h1U9Be-xhiy4 { display: none !important; }
-        ` : ''}
-      `);
-
-      // 고정된 메모만 보기 필터 적용
-      wvKeep.executeJavaScript(`
-        (function() {
-          const pinnedOnly = ${state.keepPinnedOnly ? 'true' : 'false'};
-          const headings = Array.from(document.querySelectorAll('div, span')).filter(el => {
-            const t = (el.textContent || '').trim();
-            return el.children.length === 0 && (t === '기타' || t === 'OTHERS' || t === 'Others');
-          });
-          headings.forEach(h => {
-            const section = h.parentElement;
-            if (section) {
-              section.style.display = pinnedOnly ? 'none' : '';
-              if (section.nextElementSibling) {
-                section.nextElementSibling.style.display = pinnedOnly ? 'none' : '';
-              }
-            }
-          });
-        })();
-      `).catch(() => {});
+    async function refreshAllData() {
+      const btn = document.getElementById('btn-refresh');
+      btn.classList.add('spinning');
+      try {
+        if (isPreview) {
+          loadPreviewDemoData();
+        } else {
+          calendars = [];
+          taskLists = [];
+          await Promise.all([
+            loadGoogleData(),
+            api.syncKeep().then((res) => {
+              if (res) keepData = res;
+              renderKeep();
+              updateAuthUI();
+            })
+          ]);
+        }
+        showToast('최신 정보로 동기화했습니다.');
+      } finally {
+        btn.classList.remove('spinning');
+      }
     }
 
-    // ─── 로그인 상태 자동 감지 ───
-    function checkLoginStatus() {
-      const urls = [wvCal.getURL(), wvTask.getURL(), wvKeep.getURL()];
-      const loggedIn = urls.some(
-        (u) =>
-          (u.includes('calendar.google.com/calendar') ||
-            u.includes('tasks.google.com') ||
-            u.includes('keep.google.com')) &&
-          !u.includes('workspace.google.com') &&
-          !u.includes('accounts.google.com')
-      );
-      document.getElementById('btn-login').classList.toggle('hidden', loggedIn);
+    // ─── 1. 캘린더 렌더링 ───
+    function renderCalendarPopover() {
+      const wrap = document.getElementById('cal-popover-list');
+      if (!calendars.length) {
+        wrap.innerHTML = '<div style="padding:6px;color:var(--text-sub);font-size:11px;">불러온 캘린더가 없습니다.</div>';
+        return;
+      }
+      wrap.innerHTML = calendars.map((c) => {
+        const checked = !state.hiddenCalendarIds.includes(c.id);
+        return `
+          <label class="popover-item">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCalendarVisibility('${escapeHtml(c.id)}', this.checked)" />
+            <span class="dot" style="background:${c.color}"></span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(c.summary)}</span>
+          </label>
+        `;
+      }).join('');
     }
 
-    // ─── 캘린더 제어 ───
-    function getCalUrl(view) {
-      return `https://calendar.google.com/calendar/u/0/r/${view}`;
+    function toggleCalendarVisibility(calId, visible) {
+      if (visible) {
+        state.hiddenCalendarIds = state.hiddenCalendarIds.filter((id) => id !== calId);
+      } else if (!state.hiddenCalendarIds.includes(calId)) {
+        state.hiddenCalendarIds.push(calId);
+      }
+      saveState();
+      loadCalendarData();
     }
 
     function setCalView(view) {
       state.calView = view;
       saveState();
-      document.querySelectorAll('[data-calview]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.calview === view);
+      document.querySelectorAll('[data-calview]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.calview === view)
+      );
+      loadCalendarData();
+    }
+
+    function moveCalendar(delta) {
+      const d = new Date(currentDate);
+      if (state.calView === 'month') d.setMonth(d.getMonth() + delta);
+      else if (state.calView === 'week') d.setDate(d.getDate() + delta * 7);
+      else if (state.calView === 'day') d.setDate(d.getDate() + delta);
+      else if (state.calView === 'year') d.setFullYear(d.getFullYear() + delta);
+      else d.setDate(d.getDate() + delta * 14);
+      currentDate = d;
+      loadCalendarData();
+    }
+
+    function jumpToday() {
+      currentDate = new Date();
+      loadCalendarData();
+    }
+
+    function getEventsByDateMap() {
+      const map = {};
+      events.forEach((ev) => {
+        const key = parseEventDateKey(ev.start);
+        if (!key) return;
+        if (!map[key]) map[key] = [];
+        map[key].push(ev);
       });
-      wvCal.loadURL(getCalUrl(view));
+      return map;
     }
 
-    function toggleCalSidebar() {
-      calSidebarOpen = !calSidebarOpen;
-      document.getElementById('btn-cal-menu').classList.toggle('active', calSidebarOpen);
-      wvCal.reload();
-    }
+    function renderCalendar() {
+      const body = document.getElementById('cal-body');
+      if (!auth.loggedIn && !isPreview) {
+        body.innerHTML = `
+          <div class="empty-box">
+            <div>Google 계정을 연결하면<br/>실시간 캘린더 일정이 표시됩니다.</div>
+            <button class="cta-btn" onclick="handleGoogleLogin()">Google 계정 연결하기</button>
+          </div>
+        `;
+        return;
+      }
 
-    function addCalEvent() {
-      wvCal.loadURL('https://calendar.google.com/calendar/u/0/r/eventedit');
-    }
+      const y = currentDate.getFullYear();
+      const m = currentDate.getMonth();
+      const d = currentDate.getDate();
+      const tKey = todayKey();
+      const evMap = getEventsByDateMap();
+      const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
 
-    // ─── 태스크 제어 ───
-    function toggleTaskSidebar() {
-      taskSidebarOpen = !taskSidebarOpen;
-      document.getElementById('btn-task-menu').classList.toggle('active', taskSidebarOpen);
-      wvTask.reload();
-    }
+      let navTitle = `${y}년 ${m + 1}월`;
+      if (state.calView === 'day') navTitle = `${m + 1}월 ${d}일 (${dowNames[currentDate.getDay()]})`;
+      else if (state.calView === 'year') navTitle = `${y}년`;
+      else if (state.calView === 'agenda') navTitle = `다가오는 일정`;
 
-    function toggleTaskStarred() {
-      taskStarredOnly = !taskStarredOnly;
-      document.getElementById('btn-task-star').classList.toggle('active', taskStarredOnly);
-      wvTask.executeJavaScript(`
-        (function() {
-          const target = ${taskStarredOnly ? '["별표", "Starred"]' : '["모든 할 일", "All tasks"]'};
-          const items = Array.from(document.querySelectorAll('[role="treeitem"], [role="button"], div, span'));
-          const btn = items.find(el => {
-            const text = (el.textContent || '').trim();
-            return target.some(k => text === k);
-          });
-          if (btn) btn.click();
-        })();
-      `).catch(() => {});
-    }
+      const navHtml = `
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="moveCalendar(-1)">‹</button>
+          <div class="cal-nav-title">${navTitle}</div>
+          <button class="cal-nav-btn" onclick="moveCalendar(1)">›</button>
+          <button class="cal-today-btn" onclick="jumpToday()">오늘</button>
+        </div>
+      `;
 
-    // ─── 킵 제어 ───
-    function toggleKeepSidebar() {
-      keepSidebarOpen = !keepSidebarOpen;
-      document.getElementById('btn-keep-menu').classList.toggle('active', keepSidebarOpen);
-      wvKeep.reload();
-    }
+      // 1) 월 뷰
+      if (state.calView === 'month') {
+        const firstDay = new Date(y, m, 1);
+        const startDow = firstDay.getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const prevDays = new Date(y, m, 0).getDate();
+        const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
 
-    function toggleKeepComposer() {
-      keepComposerOpen = !keepComposerOpen;
-      document.getElementById('btn-keep-add').classList.toggle('active', keepComposerOpen);
-      if (keepComposerOpen) {
-        wvKeep.reload();
-      } else {
-        applyKeepCSS();
+        let cellsHtml = '';
+        for (let i = 0; i < totalCells; i++) {
+          let cellDate;
+          let otherMonth = false;
+          if (i < startDow) {
+            cellDate = new Date(y, m - 1, prevDays - startDow + i + 1);
+            otherMonth = true;
+          } else if (i >= startDow + daysInMonth) {
+            cellDate = new Date(y, m + 1, i - (startDow + daysInMonth) + 1);
+            otherMonth = true;
+          } else {
+            cellDate = new Date(y, m, i - startDow + 1);
+          }
+          const key = toDateKey(cellDate);
+          const dow = cellDate.getDay();
+          const dayEvs = evMap[key] || [];
+
+          const cls = [
+            'cal-cell',
+            otherMonth ? 'other-month' : '',
+            dow === 0 ? 'sun' : dow === 6 ? 'sat' : '',
+            key === tKey ? 'today' : ''
+          ].filter(Boolean).join(' ');
+
+          let evHtml = '';
+          if (dayEvs.length > 0) {
+            const top = dayEvs.slice(0, 1);
+            evHtml += top.map((ev) => {
+              const { bg, fg } = hexToSoftBg(ev.color);
+              const label = ev.allDay ? ev.summary : `${formatEventTime(ev)} ${ev.summary}`;
+              return `<div class="cal-ev-chip" style="background:${bg};color:${fg}">${escapeHtml(label)}</div>`;
+            }).join('');
+            if (dayEvs.length > 1) {
+              const dots = dayEvs.slice(1, 4).map((ev) => `<span class="cal-ev-dot" style="background:${ev.color}"></span>`).join('');
+              evHtml += `<div class="cal-ev-dots">${dots}</div>`;
+            }
+          }
+
+          cellsHtml += `
+            <div class="${cls}" onclick="openDayModal('${key}')">
+              <div class="cal-day-num">${cellDate.getDate()}</div>
+              ${evHtml}
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          ${navHtml}
+          <div class="cal-weekdays">${dowNames.map((w) => `<span>${w}</span>`).join('')}</div>
+          <div class="cal-month-grid">${cellsHtml}</div>
+        `;
+        return;
+      }
+
+      // 2) 일 뷰
+      if (state.calView === 'day') {
+        const key = toDateKey(currentDate);
+        const dayEvs = evMap[key] || [];
+        const listHtml = dayEvs.length
+          ? dayEvs.map((ev) => renderEventRowHtml(ev)).join('')
+          : `<div class="empty-box" style="min-height:90px;">등록된 일정이 없습니다.<button class="ghost-btn" onclick="openAddEventModal('${key}')">+ 일정 추가</button></div>`;
+        body.innerHTML = navHtml + listHtml;
+        return;
+      }
+
+      // 3) 주 뷰
+      if (state.calView === 'week') {
+        const start = new Date(currentDate);
+        start.setDate(start.getDate() - start.getDay());
+        let rowsHtml = '';
+        for (let i = 0; i < 7; i++) {
+          const dt = new Date(start);
+          dt.setDate(start.getDate() + i);
+          const key = toDateKey(dt);
+          const dayEvs = evMap[key] || [];
+          const isT = key === tKey;
+          rowsHtml += `
+            <div class="cal-week-row" onclick="openDayModal('${key}')" style="cursor:pointer;">
+              <div class="cal-week-day ${isT ? 'today' : ''}">
+                <div class="cal-week-dow" style="color:${i===0?'#e05252':i===6?'#3b82f6':''}">${dowNames[i]}</div>
+                <div class="cal-week-num">${dt.getDate()}</div>
+              </div>
+              <div class="cal-week-events">
+                ${dayEvs.length
+                  ? dayEvs.map((ev) => renderEventRowHtml(ev, true)).join('')
+                  : '<div style="font-size:11px;color:var(--text-muted);padding:5px 2px;">일정 없음</div>'}
+              </div>
+            </div>
+          `;
+        }
+        body.innerHTML = navHtml + rowsHtml;
+        return;
+      }
+
+      // 4) 목록 (Agenda) 뷰
+      if (state.calView === 'agenda') {
+        const keys = Object.keys(evMap).filter((k) => k >= toDateKey(currentDate)).sort();
+        if (!keys.length) {
+          body.innerHTML = navHtml + '<div class="empty-box">다가오는 일정이 없습니다.</div>';
+          return;
+        }
+        let html = '';
+        keys.slice(0, 20).forEach((key) => {
+          const [yy, mm, dd] = key.split('-').map(Number);
+          const dt = new Date(yy, mm - 1, dd);
+          const isT = key === tKey;
+          html += `
+            <div class="cal-list-group">
+              <div class="cal-list-date ${isT ? 'is-today' : ''}">
+                ${isT ? '오늘 · ' : ''}${mm}월 ${dd}일 (${dowNames[dt.getDay()]})
+              </div>
+              ${evMap[key].map((ev) => renderEventRowHtml(ev)).join('')}
+            </div>
+          `;
+        });
+        body.innerHTML = navHtml + html;
+        return;
+      }
+
+      // 5) 년 뷰
+      if (state.calView === 'year') {
+        let monthsHtml = '';
+        for (let mo = 0; mo < 12; mo++) {
+          const firstDow = new Date(y, mo, 1).getDay();
+          const lastDate = new Date(y, mo + 1, 0).getDate();
+          let daysHtml = '';
+          for (let b = 0; b < firstDow; b++) daysHtml += '<span></span>';
+          for (let day = 1; day <= lastDate; day++) {
+            const k = `${y}-${pad2(mo + 1)}-${pad2(day)}`;
+            const hasEv = (evMap[k] || []).length > 0;
+            daysHtml += `<span class="${k === tKey ? 'is-today' : ''}" style="${hasEv && k !== tKey ? 'color:var(--accent);font-weight:700;' : ''}">${day}</span>`;
+          }
+          monthsHtml += `
+            <div class="mini-month" onclick="jumpToMonth(${y}, ${mo})">
+              <div class="mini-month-title">${mo + 1}월</div>
+              <div class="mini-month-days">${daysHtml}</div>
+            </div>
+          `;
+        }
+        body.innerHTML = `${navHtml}<div class="cal-year-grid">${monthsHtml}</div>`;
       }
     }
 
+    function renderEventRowHtml(ev, compact = false) {
+      const timeTxt = formatEventTime(ev);
+      return `
+        <div class="cal-event-row" style="${compact ? 'padding:4px 7px;margin-bottom:0;' : ''}" onclick="event.stopPropagation(); openDayModal('${parseEventDateKey(ev.start)}')">
+          <span class="cal-event-bar" style="background:${ev.color};${compact ? 'height:16px;' : ''}"></span>
+          <div class="cal-event-info">
+            <div class="cal-event-title">${escapeHtml(ev.summary)}</div>
+            <div class="cal-event-time">${timeTxt}${ev.location ? ' · ' + escapeHtml(ev.location) : ''}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToMonth(y, mo) {
+      currentDate = new Date(y, mo, 1);
+      setCalView('month');
+    }
+
+    function openDayModal(dateKey) {
+      const [yy, mm, dd] = dateKey.split('-').map(Number);
+      const dt = new Date(yy, mm - 1, dd);
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      document.getElementById('day-modal-title').textContent = `${yy}년 ${mm}월 ${dd}일 (${dows[dt.getDay()]})`;
+
+      const dayEvs = events.filter((e) => parseEventDateKey(e.start) === dateKey);
+      const listEl = document.getElementById('day-modal-list');
+      if (!dayEvs.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:var(--text-sub);padding:18px 0;">이 날짜에 등록된 일정이 없습니다.</div>';
+      } else {
+        listEl.innerHTML = dayEvs.map((ev) => `
+          <div class="cal-event-row" style="cursor:default;">
+            <span class="cal-event-bar" style="background:${ev.color}"></span>
+            <div class="cal-event-info">
+              <div class="cal-event-title">${escapeHtml(ev.summary)}</div>
+              <div class="cal-event-time">${formatEventTime(ev)}${ev.location ? ' · ' + escapeHtml(ev.location) : ''}</div>
+            </div>
+            ${!isPreview ? `<button class="ghost-btn" style="padding:3px 8px;color:#ef4444;" onclick="deleteCalendarEvent('${escapeHtml(ev.calendarId)}','${escapeHtml(ev.id)}','${dateKey}')">삭제</button>` : ''}
+          </div>
+        `).join('');
+      }
+      document.getElementById('day-modal-add-btn').onclick = () => {
+        closeModal('day-modal');
+        openAddEventModal(dateKey);
+      };
+      openModal('day-modal');
+    }
+
+    function openAddEventModal(defaultDate) {
+      if (!auth.loggedIn && !isPreview) return handleGoogleLogin();
+      document.getElementById('ev-title').value = '';
+      document.getElementById('ev-desc').value = '';
+      document.getElementById('ev-date').value = defaultDate || toDateKey(currentDate);
+      document.getElementById('ev-allday').checked = false;
+      toggleEventAllDay(false);
+
+      const sel = document.getElementById('ev-calendar');
+      const writable = calendars.filter((c) => !c.accessRole || c.accessRole === 'owner' || c.accessRole === 'writer');
+      const opts = writable.length ? writable : [{ id: 'primary', summary: '기본 캘린더' }];
+      sel.innerHTML = opts.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.summary)}</option>`).join('');
+
+      openModal('event-modal');
+      setTimeout(() => document.getElementById('ev-title').focus(), 60);
+    }
+
+    function toggleEventAllDay(checked) {
+      document.getElementById('ev-time-wrap').style.display = checked ? 'none' : 'block';
+    }
+
+    async function submitNewEvent() {
+      const title = document.getElementById('ev-title').value.trim();
+      const dateStr = document.getElementById('ev-date').value;
+      const allDay = document.getElementById('ev-allday').checked;
+      const calId = document.getElementById('ev-calendar').value || 'primary';
+      const desc = document.getElementById('ev-desc').value.trim();
+      if (!title || !dateStr) return showToast('제목과 날짜를 입력해 주세요.');
+
+      if (isPreview) {
+        events.push({
+          id: 'demo_' + Date.now(),
+          calendarId: calId,
+          color: state.accent,
+          summary: title,
+          allDay,
+          start: allDay ? dateStr : `${dateStr}T${document.getElementById('ev-start-time').value}:00`,
+          end: allDay ? dateStr : `${dateStr}T${document.getElementById('ev-end-time').value}:00`
+        });
+        closeModal('event-modal');
+        renderCalendar();
+        return showToast('미리보기 일정이 추가되었습니다.');
+      }
+
+      let payload;
+      if (allDay) {
+        const nextDay = new Date(dateStr + 'T00:00:00');
+        nextDay.setDate(nextDay.getDate() + 1);
+        payload = { summary: title, description: desc, start: { date: dateStr }, end: { date: toDateKey(nextDay) } };
+      } else {
+        const sTime = document.getElementById('ev-start-time').value || '09:00';
+        const eTime = document.getElementById('ev-end-time').value || '10:00';
+        const startISO = new Date(`${dateStr}T${sTime}:00`).toISOString();
+        const endISO = new Date(`${dateStr}T${eTime}:00`).toISOString();
+        payload = { summary: title, description: desc, start: { dateTime: startISO }, end: { dateTime: endISO } };
+      }
+
+      try {
+        await api.createEvent({ calendarId: calId, event: payload });
+        closeModal('event-modal');
+        await loadCalendarData();
+        showToast('구글 캘린더에 일정이 추가되었습니다.');
+      } catch (err) {
+        showToast(err.message || '일정 추가에 실패했습니다.');
+      }
+    }
+
+    async function deleteCalendarEvent(calendarId, eventId, dateKey) {
+      try {
+        await api.deleteEvent({ calendarId, eventId });
+        await loadCalendarData();
+        openDayModal(dateKey);
+        showToast('일정을 삭제했습니다.');
+      } catch (err) {
+        showToast(err.message || '삭제할 수 없는 일정입니다.');
+      }
+    }
+
+    // ─── 2. 태스크 렌더링 & 제어 ───
+    function renderTaskPopover() {
+      const wrap = document.getElementById('task-popover-list');
+      if (!taskLists.length) {
+        wrap.innerHTML = '<div style="padding:6px;color:var(--text-sub);font-size:11px;">목록 없음</div>';
+        return;
+      }
+      wrap.innerHTML = taskLists.map((l) => `
+        <div class="popover-item ${l.id === state.activeTaskListId ? 'active' : ''}" onclick="selectTaskList('${escapeHtml(l.id)}')">
+          <span>${escapeHtml(l.title)}</span>
+        </div>
+      `).join('');
+
+      const activeList = taskLists.find((l) => l.id === state.activeTaskListId);
+      const badge = document.getElementById('task-list-badge');
+      if (activeList && taskLists.length > 1) {
+        badge.textContent = activeList.title;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function selectTaskList(id) {
+      state.activeTaskListId = id;
+      saveState();
+      closeAllPopovers();
+      renderTaskPopover();
+      loadTasksData();
+    }
+
+    function toggleShowCompleted(checked) {
+      state.showCompletedTasks = checked;
+      saveState();
+      renderTasks();
+    }
+
+    function toggleTaskStarFilter() {
+      state.taskStarFilter = !state.taskStarFilter;
+      saveState();
+      applyAllStyles();
+      renderTasks();
+    }
+
+    function toggleTaskStar(taskId) {
+      if (state.starredTaskIds.includes(taskId)) {
+        state.starredTaskIds = state.starredTaskIds.filter((id) => id !== taskId);
+      } else {
+        state.starredTaskIds.push(taskId);
+      }
+      saveState();
+      renderTasks();
+    }
+
+    function formatDueBadge(dueStr) {
+      if (!dueStr) return '';
+      const key = dueStr.slice(0, 10);
+      const t = todayKey();
+      const tom = new Date();
+      tom.setDate(tom.getDate() + 1);
+      const tomKey = toDateKey(tom);
+
+      if (key === t) return '<span class="due-badge due-today">오늘</span>';
+      if (key === tomKey) return '<span class="due-badge due-future">내일</span>';
+      const [_, mm, dd] = key.split('-').map(Number);
+      if (key < t) return `<span class="due-badge due-overdue">${mm}/${dd}</span>`;
+      return `<span class="due-badge due-future">${mm}/${dd}</span>`;
+    }
+
+    function renderTasks() {
+      const body = document.getElementById('task-body');
+      if (!auth.loggedIn && !isPreview) {
+        body.innerHTML = `
+          <div class="empty-box">
+            <div>Google 계정을 연결하면<br/>할 일 체크리스트가 동기화됩니다.</div>
+            <button class="cta-btn" onclick="handleGoogleLogin()">Google 계정 연결하기</button>
+          </div>
+        `;
+        return;
+      }
+
+      let filtered = tasks.slice();
+      if (!state.showCompletedTasks) filtered = filtered.filter((t) => !t.completed);
+      if (state.taskStarFilter) filtered = filtered.filter((t) => state.starredTaskIds.includes(t.id));
+
+      // 날짜순 정렬 (미완료 먼저 → 기한 있는 것 날짜순 → 기한 없는 것 → 완료 항목)
+      filtered.sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (a.due && b.due) return a.due.localeCompare(b.due);
+        if (a.due) return -1;
+        if (b.due) return 1;
+        return 0;
+      });
+
+      const itemsHtml = filtered.map((t) => {
+        const isStarred = state.starredTaskIds.includes(t.id);
+        return `
+          <div class="task-item ${t.completed ? 'completed' : ''}">
+            <button class="task-check" onclick="toggleTaskComplete('${escapeHtml(t.id)}', ${!t.completed})">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <span class="task-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+            ${!t.completed ? formatDueBadge(t.due) : ''}
+            <button class="task-star ${isStarred ? 'starred' : ''}" title="별표" onclick="toggleTaskStar('${escapeHtml(t.id)}')">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button class="task-del" title="삭제" onclick="deleteTaskItem('${escapeHtml(t.id)}')">×</button>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="task-list">
+          ${itemsHtml || '<div style="padding:10px 4px;font-size:11.5px;color:var(--text-muted);">표시할 할 일이 없습니다.</div>'}
+          <div class="task-quick-add">
+            <span class="task-quick-circle"></span>
+            <input class="task-quick-input" id="quick-task-input" placeholder="+ 할 일 추가..." onkeydown="if(event.key==='Enter') quickAddTask(this)" />
+          </div>
+        </div>
+      `;
+    }
+
+    async function quickAddTask(input) {
+      const title = input.value.trim();
+      if (!title) return;
+      input.value = '';
+
+      if (isPreview) {
+        tasks.unshift({ id: 'td_' + Date.now(), title, due: '', completed: false });
+        return renderTasks();
+      }
+      try {
+        await api.createTask({ taskListId: state.activeTaskListId || '@default', task: { title } });
+        await loadTasksData();
+      } catch (err) {
+        showToast(err.message || '할 일 추가 실패');
+      }
+    }
+
+    function openAddTaskModal() {
+      if (!auth.loggedIn && !isPreview) return handleGoogleLogin();
+      document.getElementById('task-title-input').value = '';
+      document.getElementById('task-due-input').value = '';
+      document.getElementById('task-notes-input').value = '';
+      openModal('task-modal');
+      setTimeout(() => document.getElementById('task-title-input').focus(), 60);
+    }
+
+    async function submitNewTask() {
+      const title = document.getElementById('task-title-input').value.trim();
+      const dueDate = document.getElementById('task-due-input').value;
+      const notes = document.getElementById('task-notes-input').value.trim();
+      if (!title) return showToast('할 일 내용을 입력해 주세요.');
+
+      const taskObj = { title };
+      if (notes) taskObj.notes = notes;
+      if (dueDate) taskObj.due = `${dueDate}T00:00:00.000Z`;
+
+      if (isPreview) {
+        tasks.unshift({ id: 'td_' + Date.now(), ...taskObj, completed: false });
+        closeModal('task-modal');
+        return renderTasks();
+      }
+      try {
+        await api.createTask({ taskListId: state.activeTaskListId || '@default', task: taskObj });
+        closeModal('task-modal');
+        await loadTasksData();
+        showToast('할 일이 추가되었습니다.');
+      } catch (err) {
+        showToast(err.message || '할 일 추가 실패');
+      }
+    }
+
+    async function toggleTaskComplete(taskId, completed) {
+      const item = tasks.find((t) => t.id === taskId);
+      if (item) item.completed = completed;
+      renderTasks();
+      if (isPreview) return;
+
+      try {
+        await api.updateTask({
+          taskListId: state.activeTaskListId || '@default',
+          taskId,
+          patch: { status: completed ? 'completed' : 'needsAction', completed: completed ? new Date().toISOString() : null }
+        });
+      } catch (err) {
+        showToast('상태 저장 실패');
+        loadTasksData();
+      }
+    }
+
+    async function deleteTaskItem(taskId) {
+      tasks = tasks.filter((t) => t.id !== taskId);
+      renderTasks();
+      if (isPreview) return;
+
+      try {
+        await api.deleteTask({ taskListId: state.activeTaskListId || '@default', taskId });
+      } catch (err) {
+        showToast('삭제 실패');
+        loadTasksData();
+      }
+    }
+
+    // ─── 3. 킵 렌더링 & 제어 ───
     function toggleKeepPinned() {
       state.keepPinnedOnly = !state.keepPinnedOnly;
       saveState();
-      document.getElementById('btn-keep-pin').classList.toggle('active', state.keepPinnedOnly);
-      applyKeepCSS();
+      applyAllStyles();
+      renderKeep();
     }
 
-    function toggleLabelBar() {
-      const bar = document.getElementById('keep-label-bar');
-      const open = bar.classList.toggle('open');
-      document.getElementById('btn-keep-labels').classList.toggle('active', open);
+    function toggleKeepLabelBar() {
+      state.keepLabelBarOpen = !state.keepLabelBarOpen;
+      saveState();
+      applyAllStyles();
     }
 
-    function renderKeepLabels() {
-      document.getElementById('btn-keep-pin').classList.toggle('active', state.keepPinnedOnly);
-      const allBtn = document.querySelector('#keep-label-bar [data-label=""]');
-      if (allBtn) allBtn.classList.toggle('active', state.activeKeepLabel === '');
-
-      const wrap = document.getElementById('custom-label-chips');
-      wrap.innerHTML = '';
-      state.keepLabels.forEach((label) => {
-        const btn = document.createElement('button');
-        btn.className = 'label-chip' + (state.activeKeepLabel === label ? ' active' : '');
-        btn.innerHTML = `<span>${label}</span><span class="del-x" title="삭제">×</span>`;
-        btn.onclick = (e) => {
-          if (e.target.classList.contains('del-x')) {
-            removeCustomLabel(label);
-          } else {
-            selectKeepLabel(label);
-          }
-        };
-        wrap.appendChild(btn);
-      });
+    function selectKeepLabel(label) {
+      state.activeKeepLabel = label;
+      saveState();
+      renderKeep();
     }
 
-    function addCustomLabel() {
-      const input = document.getElementById('new-label-input');
+    function addCustomKeepLabel(input) {
       const val = input.value.trim();
       if (!val) return;
-      if (!state.keepLabels.includes(val)) {
-        state.keepLabels.push(val);
+      if (!state.customKeepLabels.includes(val)) {
+        state.customKeepLabels.push(val);
         saveState();
       }
       input.value = '';
       selectKeepLabel(val);
     }
 
-    function removeCustomLabel(label) {
-      state.keepLabels = state.keepLabels.filter((l) => l !== label);
+    function removeCustomKeepLabel(label, e) {
+      e.stopPropagation();
+      state.customKeepLabels = state.customKeepLabels.filter((l) => l !== label);
       if (state.activeKeepLabel === label) state.activeKeepLabel = '';
       saveState();
-      renderKeepLabels();
+      renderKeep();
     }
 
-    function selectKeepLabel(label) {
-      state.activeKeepLabel = label;
-      saveState();
-      renderKeepLabels();
-      const targetUrl = label
-        ? `https://keep.google.com/u/0/#label/${encodeURIComponent(label)}`
-        : 'https://keep.google.com/u/0/#home';
-      wvKeep.loadURL(targetUrl);
+    function openKeepPopup() {
+      if (isPreview) return showToast('EXE 위젯에서 Google Keep 창이 열립니다.');
+      api.openKeepWindow({ label: state.activeKeepLabel });
+    }
+
+    function renderKeep() {
+      // 라벨 바 렌더링 (Keep 동기화 라벨 + 사용자 커스텀 라벨 합집합)
+      const labelBar = document.getElementById('keep-label-bar');
+      const allLabels = Array.from(new Set([...(keepData.labels || []), ...state.customKeepLabels]));
+      labelBar.innerHTML = `
+        <button class="label-chip ${state.activeKeepLabel === '' ? 'active' : ''}" onclick="selectKeepLabel('')">전체</button>
+        ${allLabels.map((lbl) => {
+          const isCustomOnly = state.customKeepLabels.includes(lbl) && !(keepData.labels || []).includes(lbl);
+          return `
+            <button class="label-chip ${state.activeKeepLabel === lbl ? 'active' : ''}" onclick="selectKeepLabel('${escapeHtml(lbl)}')">
+              <span>${escapeHtml(lbl)}</span>
+              ${isCustomOnly ? `<span class="del-x" onclick="removeCustomKeepLabel('${escapeHtml(lbl)}', event)">×</span>` : ''}
+            </button>
+          `;
+        }).join('')}
+        <input class="label-input" placeholder="+ 라벨" onkeydown="if(event.key==='Enter') addCustomKeepLabel(this)" />
+      `;
+
+      const body = document.getElementById('keep-body');
+      if (!keepData.loggedIn && !isPreview) {
+        body.innerHTML = `
+          <div class="empty-box">
+            <div>Google Keep을 한 번 연결하면<br/>글래스 메모 카드로 자동 표시됩니다.</div>
+            <button class="cta-btn" onclick="openKeepPopup()">Google Keep 연결하기</button>
+          </div>
+        `;
+        return;
+      }
+
+      let notes = (keepData.notes || []).slice();
+      if (state.keepPinnedOnly) notes = notes.filter((n) => n.pinned);
+      if (state.activeKeepLabel) {
+        notes = notes.filter((n) => (n.labels || []).includes(state.activeKeepLabel));
+      }
+
+      if (!notes.length) {
+        body.innerHTML = `
+          <div class="empty-box" style="min-height:80px;">
+            <div>표시할 메모가 없습니다.</div>
+            <button class="ghost-btn" onclick="openKeepPopup()">Keep에서 메모 작성</button>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="keep-grid">
+          ${notes.map((n, idx) => {
+            const checklistHtml = n.checklist && n.checklist.length
+              ? `<div class="memo-checklist">${n.checklist.slice(0, 4).map((c) => `
+                  <div class="memo-chk-row ${c.checked ? 'checked' : ''}">
+                    <span class="memo-chk-box">${c.checked ? '✓' : ''}</span>
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(c.text)}</span>
+                  </div>
+                `).join('')}</div>`
+              : '';
+            const bodyHtml = !checklistHtml && n.body
+              ? `<div class="memo-body">${escapeHtml(n.body)}</div>`
+              : '';
+            const pinHtml = n.pinned
+              ? `<svg class="memo-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`
+              : '';
+            return `
+              <div class="memo-card" data-color="${n.color || 'default'}" onclick="openMemoModal(${idx})">
+                <div class="memo-head">
+                  <div class="memo-title">${escapeHtml(n.title || '메모')}</div>
+                  ${pinHtml}
+                </div>
+                ${checklistHtml}${bodyHtml}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      body._renderedNotes = notes;
+    }
+
+    function openMemoModal(index) {
+      const notes = document.getElementById('keep-body')._renderedNotes || [];
+      const note = notes[index];
+      if (!note) return;
+      document.getElementById('memo-modal-title').textContent = note.title || '메모';
+      let fullText = '';
+      if (note.checklist && note.checklist.length) {
+        fullText = note.checklist.map((c) => `${c.checked ? '☑' : '☐'} ${c.text}`).join('\n');
+      }
+      if (note.body) fullText = fullText ? `${fullText}\n\n${note.body}` : note.body;
+      activeMemoForCopy = (note.title ? note.title + '\n' : '') + fullText;
+      document.getElementById('memo-modal-content').textContent = fullText || '(내용 없음)';
+      openModal('memo-modal');
+    }
+
+    function copyMemoText() {
+      navigator.clipboard?.writeText(activeMemoForCopy);
+      showToast('메모 내용을 복사했습니다.');
     }
 
     // ─── 경계선 드래그 리사이즈 ───
     document.querySelectorAll('.resizer').forEach((resizer) => {
       resizer.addEventListener('mousedown', (e) => {
         e.preventDefault();
-        const stack = document.getElementById('cards-stack');
-        const visibleCards = ['cal', 'task', 'keep'].filter(
-          (k) => state.visible[k] && !state.collapsed[k]
-        );
-        if (visibleCards.length < 2) return;
-
         const prevKey = resizer.dataset.prev;
         const nextKey = resizer.dataset.next;
         const cardA = document.getElementById(`card-${prevKey}`);
@@ -1089,12 +2776,9 @@
         const totalRatio = state.ratios[prevKey] + state.ratios[nextKey];
         const totalHeight = startH_A + startH_B;
 
-        // 드래그 중 webview가 마우스 이벤트를 가로채지 못하게 차단
-        document.querySelectorAll('webview').forEach((w) => (w.style.pointerEvents = 'none'));
-
         const onMove = (ev) => {
           const delta = ev.clientY - startY;
-          const newH_A = Math.max(80, Math.min(totalHeight - 80, startH_A + delta));
+          const newH_A = Math.max(84, Math.min(totalHeight - 84, startH_A + delta));
           const ratioA = (newH_A / totalHeight) * totalRatio;
           const ratioB = totalRatio - ratioA;
           state.ratios[prevKey] = Number(ratioA.toFixed(3));
@@ -1105,7 +2789,6 @@
 
         const onUp = () => {
           resizer.classList.remove('dragging');
-          document.querySelectorAll('webview').forEach((w) => (w.style.pointerEvents = ''));
           saveState();
           window.removeEventListener('mousemove', onMove);
           window.removeEventListener('mouseup', onUp);
@@ -1116,12 +2799,33 @@
       });
     });
 
-    // ─── 설정 제어 함수들 ───
-    function toggleSettings(open) {
-      document.getElementById('settings-modal').classList.toggle('open', open);
-      document.body.classList.toggle('settings-open', open);
+    // ─── 팝오버 & 모달 제어 ───
+    function closeAllPopovers() {
+      document.querySelectorAll('.inline-popover').forEach((p) => p.classList.remove('open'));
+    }
+    function togglePopover(id, e) {
+      e.stopPropagation();
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains('open');
+      closeAllPopovers();
+      if (!isOpen) target.classList.add('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.inline-popover')) closeAllPopovers();
+    });
+
+    function openModal(id) {
+      closeAllPopovers();
+      document.getElementById(id).classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      const anyOpen = document.querySelector('.modal-backdrop.open');
+      if (!anyOpen) document.body.classList.remove('modal-open');
     }
 
+    // ─── 설정 제어 ───
     function updateVisibleCards() {
       const cal = document.getElementById('chk-cal').checked;
       const task = document.getElementById('chk-task').checked;
@@ -1135,86 +2839,31 @@
       saveState();
       applyLayout();
     }
-
     function toggleCollapse(key) {
       state.collapsed[key] = !state.collapsed[key];
       saveState();
       applyLayout();
     }
-
-    function setTheme(theme) {
-      state.theme = theme;
-      saveState();
-      applyAllStyles();
-    }
-
-    function setAccent(color) {
-      state.accent = color;
-      saveState();
-      applyAllStyles();
-    }
-
-    function setFont(font) {
-      state.font = font;
-      saveState();
-      applyAllStyles();
-      applyCalCSS();
-      applyTaskCSS();
-      applyKeepCSS();
-    }
-
+    function setTheme(theme) { state.theme = theme; saveState(); applyAllStyles(); renderCalendar(); }
+    function setAccent(color) { state.accent = color; saveState(); applyAllStyles(); }
+    function setFont(font) { state.font = font; saveState(); applyAllStyles(); }
     function setOpacity(val) {
       state.opacity = Number(val);
       saveState();
       document.documentElement.style.setProperty('--widget-opacity', state.opacity / 100);
       document.getElementById('val-opacity').textContent = `${state.opacity}%`;
     }
-
-    function setZoom(val) {
-      state.zoom = Number(val);
+    function setScale(val) {
+      state.scale = Number(val);
       saveState();
-      document.getElementById('val-zoom').textContent = `${state.zoom}%`;
-      [wvCal, wvTask, wvKeep].forEach((wv) => {
-        try { wv.setZoomFactor(state.zoom / 100); } catch (_) {}
-      });
+      document.documentElement.style.setProperty('--ui-scale', state.scale / 100);
+      document.getElementById('val-scale').textContent = `${state.scale}%`;
     }
-
-    function toggleOption(key, checked) {
-      state[key] = checked;
-      saveState();
-      applyAllStyles();
-    }
-
-    function toggleLock() {
-      state.locked = !state.locked;
-      saveState();
-      applyAllStyles();
-    }
-
-    function resetRatios() {
-      state.ratios = { ...DEFAULT_STATE.ratios };
-      saveState();
-      applyLayout();
-    }
-
-    function reloadAll() {
-      wvCal.loadURL(getCalUrl(state.calView));
-      wvTask.reload();
-      wvKeep.reload();
-    }
-
-    function openLogin() {
-      toggleSettings(false);
-      if (api) api.openLogin();
-    }
-
-    function hideWidget() {
-      if (api) api.hide();
-    }
-
-    function quitWidget() {
-      if (api) api.quit();
-    }
+    function toggleOption(key, checked) { state[key] = checked; saveState(); applyAllStyles(); }
+    function toggleLock() { state.locked = !state.locked; saveState(); applyAllStyles(); }
+    function resetRatios() { state.ratios = { ...DEFAULT_STATE.ratios }; saveState(); applyLayout(); showToast('카드 높이를 초기화했습니다.'); }
+    function hideWidget() { if (api) api.hide(); else showToast('EXE 위젯에서 트레이로 숨겨집니다.'); }
+    function quitWidget() { if (api) api.quit(); else showToast('EXE 위젯에서 종료됩니다.'); }
 
     async function toggleAutoStart(checked) {
       if (!api) return;
@@ -1225,35 +2874,62 @@
       }
     }
 
-    // ─── 웹뷰 이벤트 연결 및 초기화 ───
-    wvCal.addEventListener('dom-ready', () => { applyCalCSS(); checkLoginStatus(); });
-    wvCal.addEventListener('did-navigate', () => { setTimeout(applyCalCSS, 300); checkLoginStatus(); });
+    // ─── 초기화 ───
+    async function init() {
+      applyAllStyles();
 
-    wvTask.addEventListener('dom-ready', () => { applyTaskCSS(); checkLoginStatus(); });
-    wvTask.addEventListener('did-navigate', () => { setTimeout(applyTaskCSS, 300); checkLoginStatus(); });
+      if (isPreview) {
+        loadPreviewDemoData();
+        return;
+      }
 
-    wvKeep.addEventListener('dom-ready', () => { applyKeepCSS(); checkLoginStatus(); });
-    wvKeep.addEventListener('did-navigate-in-page', () => { setTimeout(applyKeepCSS, 300); });
-    wvKeep.addEventListener('did-navigate', () => { setTimeout(applyKeepCSS, 300); checkLoginStatus(); });
-
-    // 초기 로드
-    applyAllStyles();
-    wvCal.src = getCalUrl(state.calView);
-    if (state.activeKeepLabel) {
-      wvKeep.src = `https://keep.google.com/u/0/#label/${encodeURIComponent(state.activeKeepLabel)}`;
-    }
-
-    if (api) {
-      api.onLoginDone(() => {
-        wvCal.loadURL(getCalUrl(state.calView));
-        wvTask.loadURL('https://tasks.google.com/');
-        wvKeep.loadURL('https://keep.google.com/');
-      });
-      (async () => {
-        const enabled = await api.getAutoStart();
+      // 자동 실행 체크박스 동기화
+      api.getAutoStart().then((enabled) => {
         document.getElementById('chk-autostart').checked = enabled;
-      })();
+      }).catch(() => {});
+
+      // Keep 캐시 즉시 표시 후 백그라운드 최신 동기화
+      api.getCachedKeep().then((cached) => {
+        if (cached) {
+          keepData = cached;
+          renderKeep();
+          updateAuthUI();
+        }
+      });
+
+      api.onKeepUpdated((updated) => {
+        keepData = updated || { loggedIn: false, notes: [], labels: [] };
+        renderKeep();
+        updateAuthUI();
+      });
+
+      api.onAuthChanged(async (status) => {
+        auth = { ...auth, ...status };
+        updateAuthUI();
+        if (auth.loggedIn) await loadGoogleData();
+        else { renderCalendar(); renderTasks(); }
+      });
+
+      auth = await api.getAuthStatus();
+      updateAuthUI();
+
+      if (auth.loggedIn) {
+        await loadGoogleData();
+      } else {
+        renderCalendar();
+        renderTasks();
+      }
+
+      // 백그라운드 Keep 동기화 시작
+      api.syncKeep();
+
+      // 5분마다 캘린더·태스크 자동 갱신
+      setInterval(() => {
+        if (auth.loggedIn) loadGoogleData();
+      }, 5 * 60 * 1000);
     }
+
+    init();
   </script>
   <script src="https://hhhehe22.github.io/copyright/copyright.js" data-no-footer="true"></script>
 </body>
