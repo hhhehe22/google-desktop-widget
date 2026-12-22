@@ -44,3 +44,20 @@ jobs:
           tag_name: ${{ github.event.inputs.version }}
           name: Google Desktop Widget ${{ github.event.inputs.version }}
           files: dist/GoogleWidget.exe
+- name: GitHub Releases에 EXE 자동 업로드
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.version }}
+          name: Google Desktop Widget ${{ github.event.inputs.version }}
+          files: dist/GoogleWidget.exe
+          body: |
+            ### 📌 구글 데스크톱 글래스 위젯 (Windows용)
+            아래 **Assets**에서 `GoogleWidget.exe`를 내려받아 바로 실행하세요. (별도 설치 불필요)
+
+            ### 💡 처음 실행 시 보안 안내 (최초 1회)
+            개인 제작 무료 앱이라 최초 실행 시 Windows 및 Google 보안 안내가 표시됩니다.
+            1. **Windows의 PC 보호(파란 창):** `추가 정보` → `실행` 클릭
+            2. **Google에서 확인하지 않은 앱:** 왼쪽 아래 `고급` → `이동` 클릭 후 권한 허용
+            3. **Google Keep 연동:** Keep 카드에서 1회 로그인 후 창을 닫으면 자동 동기화됩니다.
+
+            > 🔒 모든 데이터는 사용자 PC와 본인 구글 계정 간에만 직접 연결되며 외부 서버에 저장되지 않습니다.
